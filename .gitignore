@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/
+cache/
+logs/
+*.nc
+*.parquet
+*.npz
+*.tar.xz
+*.zip
+AGENTS.md
