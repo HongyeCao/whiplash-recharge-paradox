@@ -1,12 +1,12 @@
 # Hydroclimate Whiplash Flips Drought-Ending Deluges from Groundwater Recovery to Flash Floods
 
-**Author**: Hongye Cao$^{1,2,*}$  
+**Author**: Hongye Cao<sup>1,2,*</sup>  
 1. College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.  
 2. School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.  
 *Corresponding author(s): `caohy@chd.edu.cn`
 
-- **Code Release Archive**: `https://doi.org/10.5281/zenodo.XXXXXXX` (`whiplash_recharge_paradox_code_v1.0.0.zip`)
-- **Derived Ledgers & Source Data Archive**: `https://doi.org/10.5281/zenodo.XXXXXXX` (`whiplash_recharge_paradox_derived_ledgers_and_sourcedata_v1.0.0.zip`)
+- **Code Release Archive**: `https://doi.org/10.5281/zenodo.25178941` (`whiplash_recharge_paradox_code_v1.0.0.zip`)
+- **Derived Ledgers & Source Data Archive**: `https://doi.org/10.5281/zenodo.25178993` (`whiplash_recharge_paradox_derived_ledgers_and_sourcedata_v1.0.0.zip`)
 - **GitHub Repository**: `https://github.com/HongyeCao/whiplash-recharge-paradox`
 
 ---
