@@ -1,0 +1,25 @@
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{\textbf{Cross-tier empirical synthesis, multi-dataset historical trends, direct daily CMIP6 diagnosis and constrained future projections under the universal non-overlapping event timeline.} All daily hydrological analyses enforce $[t-7,t-1]$ baseline, $[t,t+14]$ active storm spell, $[t+15,t+24]$ 10-day recession buffer, and $[t+25,t+34]$ primary delayed evaluation (with $[t+35,t+45]$ and $[t+46,t+60]$ memory horizons). Two-sided $P_{\mathrm{wild}}$ values derive from 2,000-replication Rademacher wild cluster bootstrap across $5^\circ\times 5^\circ$ spatial clusters; $q$-values reflect Benjamini--Hochberg false discovery rate adjustment across all 19 pre-specified primary hypotheses.}
+\label{tab:ed_master_v4}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.7cm} @{}}
+\toprule
+\textbf{Evidence tier} & \textbf{Domain \& sample} & \textbf{Primary protocol / contrast} & \textbf{Locked effect estimate ($t_{\mathrm{CR1}}$)} & \textbf{Wild boot $P_{\mathrm{wild}}$} & \textbf{FDR $q$ / robustness} \\
+\midrule
+1. Global rivers (4 cont.) & 5,199 gauges; 172 cl. & Quiet vs Unfiltered $[t+25,t+34]$ low-flow ($\geq P_{92}$) & Quiet $-0.0835$ ($-3.44$); Unf. $-0.0437$ ($-2.33$) & $0.0005$ / $0.041$ & 0.0024 / 0.060 \\
+2. River baseflow \& memory & 5,199 gauges; 172 cl. & Unfiltered LH baseflow ($25\text{--}34$\,d) \& low-flow ($35\text{--}45$\,d) & LH $-0.0394$ ($-2.69$); $35\text{--}45$\,d $-0.0446$ ($-2.25$) & $0.020$ / $0.044$ & 0.0487 / 0.060 \\
+3. In-situ boreholes (3 cont.) & 2,475 wells (US, AU, GB) & Unfiltered $\Delta h/P_{15}$: CONUS $\geq P_{92}$; 3-cont. $\geq P_{80}$ & CONUS $-2.50$ ($-4.37$); 3-cont. $-3.91$ ($-2.73$) & $0.0005$ / $0.010$ & Quiet 0.0063; Unf. 0.046 \\
+4. Upland vs floodplain wells & 960 deep vs 261 flat & Deep $\geq 8$\,m Hansen $P^*=0.82$ vs shallow $<4$\,m overbank & Upland $-3.15$ ($-3.00$); Shallow $+3.72$ ($+3.08$) & $0.0060$ / $0.0010$ & Topographic bifurcation \\
+5. Recovery lag \& USDM & 5,199 rivers; 1,385 low-irr. wells & Unfiltered recovery lag ($<P_{25}$) \& low-irr. ($\mathrm{ire}\leq 5\%$) USDM FE & Rivers $+4.78$\,d; Wells $+11.78$\,d; USDM $+0.118$ ($+2.09$) & $0.0005$ / $0.0205$ / $0.043$ & $\mathrm{ire}=0\%$ $+5.17$\,pp ($P_{\mathrm{wild}}=0.092$) \\
+6. GRACE $\sim 300$-km footprint & 196$\rightarrow$194$\rightarrow$192 macro; 1,454 $3^\circ$ blk & 3-center TWSA \& residual $\mathrm{GWSA}_{\mathrm{res}}$ (IVW error-prop.) & Macro TWSA $-0.839$; $\mathrm{GWSA}_{\mathrm{res}}$ $-0.832$; $3^\circ$ $-1.085$ (IVW $-0.468$) & $0.0035$ / $0.0020$ / $0.0005$ & Multi-LSM $3^\circ$ IVW $P_{\mathrm{wild}}=0.0005$ \\
+7. Multi-dataset 1979--2024 & CPC, ERA5, GPCC (1,636) & ENSO+PDO+IOD-controlled decadal $C_{15,\mathrm{1d}}$ trend & CPC $+4.34$; ERA5 $+2.02$; GPCC $+3.31$ ($\times 10^{-3}$) & $0.014$ / $0.0005$ / $0.0005$ & 87\%--170\% signal retained \\
+8. CMIP6 Lmon-free daily & 11 ESMs + 3 native Eday & Direct \texttt{day/mrro} (LH/EK/low) \& unclamped \texttt{mrro}$-$\texttt{mrros} & 1/11 ($y_{\mathrm{qlow}}$), 2/11 (LH/EK), 0/3 unclamped \texttt{mrro}$-$\texttt{mrros} sig. & vs Obs. $P_{\mathrm{wild}}\leq 0.041$ & $\leq 2.79\%$ spell-days \texttt{mrros}$>$\texttt{mrro} \\
+9. Constrained attenuation & 3 tiers; 16,384 Sobol evals & SSP5-8.5 warming shift above 1985--2014 (cap-free) & Rivers $+17.6\%$; Aquifer $+19.8\%$; GRACE $+29.7\%$ & ESM $S_{T}=0.63\text{--}0.82$ & Slope $S_{T}=0.34\text{--}0.38$ \\
+10. Dynamic SSP exposure & 4,241 active basins (ISIMIP3b) & Severe compound hazard ($z\geq 2.0$), 2071--2100 & SSP2-4.5: 2.23\,B (57.6\% clim.); SSP5-8.5: 4.59\,B (89.4\% clim.) & ISIMIP vs ATLAS $r=0.994$ & Zero nested double-count \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}

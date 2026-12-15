@@ -2,201 +2,195 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
-\usepackage[margin=2.15cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs,array,longtable,threeparttable,tabularx}
-\usepackage{pdflscape}
+\usepackage[margin=2.1cm]{geometry}
 \usepackage{graphicx}
-\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
 \usepackage{setspace}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage[super,numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
-\usepackage{fancyhdr}
 
-\pagestyle{fancy}
-\fancyhf{}
-\rhead{\small \textit{Supplementary Information} $|$ Cao (2026)}
-\lhead{\small Hydroclimate whiplash \& groundwater recharge}
-\cfoot{S-\thepage}
-\setlength{\headheight}{14pt}
-\captionsetup[figure]{labelformat=empty}
-\captionsetup[table]{labelformat=empty}
-\emergencystretch=1.8em
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\graphicspath{{../outputs/figures_v4/supplementary/}{figures/}}
+\setstretch{1.12}
 
 \begin{document}
-\onehalfspacing
 
 \begin{center}
-{\Large \textbf{Supplementary Information for:}}\\[8pt]
-{\LARGE \textbf{Hydroclimate whiplash flips drought-ending deluges from groundwater recovery to flash floods}}\\[12pt]
-{\large Hongye Cao$^{1,2,*}$}\\[8pt]
+{\Large\bfseries Supplementary Information\par}
+\vspace{0.6em}
+{\large\bfseries Concentrated drought-ending rainfall amplifies flood peaks and weakens subsurface water recovery\par}
+\vspace{0.6em}
+{\normalsize Hongye Cao$^{1,2,*}$\par}
+\vspace{0.3em}
 {\small
-$^{1}$College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.\\
-$^{2}$School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.\\
-$^{*}$Corresponding author(s): \href{mailto:caohy@chd.edu.cn}{caohy@chd.edu.cn}
-}
+$^1$College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.\\
+$^2$School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.\\
+$^*$Corresponding author(s): \texttt{caohy@chd.edu.cn}
+\par}
 \end{center}
 
-\vspace{8pt}
-\noindent\rule{\textwidth}{0.7pt}
-\tableofcontents
-\vspace{6pt}
-\noindent\rule{\textwidth}{0.7pt}
-\clearpage
+\vspace{0.5em}
+\noindent\textbf{Contents}\\
+Supplementary Notes 1--8; Supplementary Tables 1--9 (all captions top-aligned, native $\geq 7.8$\,pt typography); Supplementary Figures 1--16.
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
 
-\section{Supplementary Note 1: Six-Continent Daily Gauge Projection, Peak-Anchored Wet-Spell Protocol and Australian CAMELS-AUS v2 Integration}
-To eliminate Eastern Hemisphere observational gaps while preserving strict gauge-based physical fidelity, we projected 46 years (1979--2024; 16,802 daily grids) of NOAA Climate Prediction Center (CPC) Global Unified $0.5^\circ \times 0.5^\circ$ Daily Gauge-Based Precipitation\cite{Grimm2023CPCUnified} onto all 4,734 global BasinATLAS Level-05 watersheds\cite{Linke2019HydroATLAS}. Because raw CPC grids are stored on descending latitudes ($89.75^\circ$ to $-89.75^\circ$) and $[0.25^\circ, 359.75^\circ]$ longitudes, every daily field was flipped along latitude and rolled by $180^\circ$ to align exactly cell-for-cell with our canonical $360 \times 720$ sparse area-weighting operator $\mathbf{W}_{0.5^\circ}$. On every day $t$, watershed precipitation was evaluated with dynamic valid-cell weight renormalization, $P_{b,t} = (\sum_c W_{b,c} \mathbb{I}_{\mathrm{valid},c,t} P_{c,t}) / (\sum_c W_{b,c} \mathbb{I}_{\mathrm{valid},c,t})$, supplemented by three-dimensional unit-sphere nearest-land-cell assignment for coastal/island polygons, yielding 262,511 clean peak-anchored non-overlapping 15-day wet spells across 4,229 spell-active watersheds (out of 4,241 active non-hyper-arid, non-ice global watersheds; Supplementary Table~1 and Supplementary Fig.~1).
+\section*{Supplementary Notes}
 
-In parallel, we expanded daily river discharge coverage across Oceania by pairing all 561 Australian daily river gauges in CAMELS-AUS v2\cite{Fowler2024CAMELSAUSv2} (1979--2022) with catchment-polygon and centroid-interpolated daily CPC gauge precipitation and GHCN\_CAMS 2-m air temperature, linked to BasinATLAS Level-06 physical attributes. Applying the identical Phase~1 non-overlapping extraction kernel ($P_{i,t} \geq 1.0\,\mathrm{mm}$, $P_{15,i,t} \geq 20.0\,\mathrm{mm}$, quiet recession buffer $P_{\mathrm{tail}} \leq \min(15.0\,\mathrm{mm}, 0.25\,P_{15})$, spell $T_{2\mathrm{m}} > 1.5\,^\circ\mathrm{C}$ and greedy peak-ranked declustering with $\geq 34\,\mathrm{d}$ separation) yielded 55,791 Australian spells across 561 qualified gauges (55,214 FE spells). Standalone Australian fixed-effects regressions independently confirm significant post-drought deluge flood-peak amplification ($t = +5.50$, $P = 6.31 \times 10^{-6}$), sustained low-flow collapse ($t = -2.35$, $P = 0.0261$) and perennial baseflow attenuation ($t = -2.19$, $P = 0.0367$), strengthening our expanded 5,199-gauge (5,178 non-singleton FE gauges) global river low-flow reversal to $t = -4.05$ ($P = 7.94 \times 10^{-5}$; Supplementary Table~2 and Supplementary Fig.~4).
+\subsection*{Supplementary Note 1 | Universal non-overlapping event timeline and elimination of $1/P$ noise-floor bias}
+To guarantee strict comparability across river gauges, daily groundwater boreholes, multipurpose reservoirs, and daily CMIP6 runoff series, every tier was processed with one universal peak-anchored non-overlapping event timeline: pre-spell baseline $[t-7,t-1]$, peak-anchored 15-day active storm spell $[t,t+14]$, strict 10-day recession buffer $[t+15,t+24]$, primary delayed evaluation window $[t+25,t+34]$, and extended recovery horizons $[t+35,t+45]$ and $[t+46,t+60]$ (Extended Data Fig.~1a). Previous hydrological formulations that clamp recharge at zero ($\max(0,\Delta y)/P$) or take maximum post-storm water-table elevations ($\max(h)/P$) introduce spurious positive $1/P$ noise-floor bias during small storms. By defining all delayed river and borehole recovery efficiencies using unclamped window-mean or window-median differences relative to $[t-7,t-1]$ divided by $P_{15}$, expected random-noise efficiency is identically zero across all storm magnitudes.
 
-Physically, the order of storm-volume crossover thresholds across tiers---$P^* = 0.41$ for river flood-peak initiation, $P^* = 0.63$ for point-scale unconfined monitoring boreholes, and $P^* = 0.74$--$0.78$ for catchment-integrated river perennial baseflow and sustained low-flow---reflects multi-scale vadose and fluvial transmission physics. At a point hillslope borehole, once instantaneous storm delivery exceeds the saturated hydraulic conductivity of desiccated or surface-crusted topsoil (Richards--Green--Ampt infiltration capacity $f_c(t) = K_{\mathrm{sat}}[1 + \psi_f \Delta\theta / F(t)]$), excess water ponds locally and runs off downslope, starving the underlying phreatic water table above the 63rd storm-volume percentile. Along downstream drainage corridors, however, a fraction of hillslope overland quickflow re-infiltrates through permeable alluvial fans, gravel streambeds and overbank floodplain sediments (transmission re-infiltration and bank storage), buffering river baseflow until storm accumulation reaches the 74th--78th percentile where valley-floor saturation and channelized flood waves export storm water out of the catchment.
+\subsection*{Supplementary Note 2 | Post-treatment selection-bias audit: Quiet-buffer vs Unfiltered IRF protocols}
+Conditioning on dry post-storm buffers ($P_{[t+15,t+24]}\leq 15\,\mathrm{mm}$) cleanly isolates single-storm recession physics but excludes events followed by secondary storms, potentially inducing post-treatment selection bias if synoptic clustering correlates with storm concentration. We therefore estimated every regression in parallel under an Unfiltered All-Spell Distributed-Lag Impulse-Response Framework (Unfiltered IRF) retaining 100\% of events ($938{,}607$ river spells; $167{,}462$ CONUS borehole spells; $227{,}416$ three-continent borehole spells) while flexibly controlling for post-spell buffer rainfall $P_{[t+15,t+24]}$ and evaluation-window rainfall $P_{[t+25,t+34]}$ via linear, logarithmic, and quadratic terms. Unfiltered IRF attenuates point slopes by 35--48\% relative to Quiet recessions due to overlapping subsequent weather, yet preserves statistically significant negative Stage-III reversals across global rivers ($P_{\mathrm{wild}} = 0.0415$ low-flow; $0.0205$ Lyne--Hollick baseflow), boreholes ($P_{\mathrm{wild}} = 0.0005$), and 7--30-day storm durations (Supplementary Table~2).
 
-\clearpage
+\subsection*{Supplementary Note 3 | Borehole extreme-tail ($\geq P_{92}$) behavior and three-continent validation}
+Two physical and statistical factors resolve borehole tail attenuation under mixed networks. First, removing post-spell $P_{\mathrm{tail}}\leq 15\,\mathrm{mm}$ truncation expands post-drought extreme-deluge CONUS borehole coverage from 7,671 to 14,589 spells and recovers a highly significant negative slope ($\beta = -2.502$, $t = -4.37$, $P_{\mathrm{wild}} = 0.0005$). Second, topographic stratification separates deep upland vadose aquifers ($\geq 8\,\mathrm{m}$ depth, $n = 960$; sharp Hansen--Davies negative jump at $P^* = 0.82$, $P = 0.0090$) from flat shallow valley-floor/riparian wells ($<4\,\mathrm{m}$ depth, slope $\leq 1.5^\circ$, $n = 261$), where extreme multi-storm floods drive overbank inundation and ponding recharge (Hansen jump $+3.72$, $P = 0.0010$). Independent daily boreholes from the Australian Bureau of Meteorology ($n = 263$, 46 clusters) corroborate significant heavy-deluge recharge attenuation ($P_{\mathrm{wild}} = 0.0055$), while UK Environment Agency bores ($n = 395$) show negative point estimates across all deluge cells but wide bootstrap uncertainty across only seven maritime spatial clusters (Supplementary Table~3, Supplementary Fig.~7).
 
-\section{Supplementary Note 2: Mathematical Proof Eliminating Clamped $1/P$ Noise-Floor Bias}
-In event-level recharge studies, efficiency is often truncated at zero, $R_{\mathrm{clamp}} = \max(0, \Delta y) / P$, on the intuition that a storm cannot produce negative physical recharge. Consider a receding stream or monitoring well with background dry-season drainage $-d_0 \leq 0$, true storm recharge $\alpha(C)P$, and zero-mean hydrometric or barometric noise $\varepsilon \sim \mathcal{N}(0, \sigma^2)$:
-\begin{equation}
-\Delta y = \alpha(C)P - d_0 + \varepsilon.
-\end{equation}
-Under the null $\alpha(C) \equiv \alpha_0$, our unclamped estimator satisfies $\mathbb{E}[\Delta y / P \mid P, C] = \alpha_0 - d_0/P$; controlling flexibly for $P$ and $\ln P$ within station-by-season fixed effects yields $\partial \mathbb{E}[\Delta y / P \mid P, C] / \partial C = 0$ identically. Under non-negative clamping, however, the truncated normal expectation equals:
-\begin{equation}
-\mathbb{E}[R_{\mathrm{clamp}} \mid P, C] = \left(\alpha_0 - \frac{d_0}{P}\right)\Phi(\zeta) + \frac{\sigma}{P}\phi(\zeta), \qquad \zeta = \frac{\alpha_0 P - d_0}{\sigma},
-\end{equation}
-introducing a strictly positive noise-floor inflation term $(\sigma/P)\phi(\zeta) > 0$ that varies inversely with $P$ and covaries spuriously with concentration $C$ whenever $\sigma$ or $P$ varies across storm regimes. Retaining unclamped signed efficiencies $\Delta y / P$ while controlling locally within every storm stratum for $P_{15}$, $\ln P_{15}$ and $P_{\mathrm{tail}}$ eliminates this artefact completely. Furthermore, evaluating delayed river low-flow ($[t+24, t+34]\,\mathrm{d}$) and borehole recovery ($[t+20, t+29]\,\mathrm{d}$) only after enforcing a mandatory quiet post-storm recession buffer ($P_{\mathrm{tail}} \leq \min(15.0\,\mathrm{mm}, 0.25\,P_{15})$) guarantees that direct stormflow hydrograph tails have decayed by more than two e-folding timescales ($\tau_q \approx 2$--$4\,\mathrm{d}$ in headwater to mesoscale basins) and prevents secondary post-storm rainfall events from contaminating subsurface storage anomalies.
+\subsection*{Supplementary Note 4 | Dual-tier sub-daily (1-h, 3-h, 6-h vs 24-h) physical burst validation}
+Using 272 continuous in-situ 1-hour WMO/ASOS/DWD/BoM meteorological gauges ($\leq 35\,\mathrm{km}$ from hydrometric stations) and 6,952 global hourly ERA5 stations, we verify that daily $C_{15,\mathrm{1d}}$ tracks sub-daily storm burst intensity monotonically ($\rho = 0.354\text{--}0.870$ at WMO gauges; $0.635\text{--}0.916$ in ERA5). Standardized regressions reveal a physical timescale crossover: 1--3\,h convective bursts dominate aquifer losses in moderate post-drought storms ($P_{50}\text{--}P_{80}$: $C_{\mathrm{1h}}$ $t = -5.96$, $P_{\mathrm{wild}} = 0.0005$) via Hortonian infiltration-excess overland flow, whereas 6--24\,h rainfall concentration governs extreme $\geq P_{92}$ synoptic deluges ($C_{\mathrm{6h}}$ $t = -3.16$; $C_{\mathrm{24h,roll}}$ $t = -5.78$) as basin-scale saturation excess and quickflow routing integrate over multi-hour storm fronts (Supplementary Table~4, Supplementary Fig.~8).
 
-\clearpage
+\subsection*{Supplementary Note 5 | Native $\sim 300$-km GRACE footprint enforcement and residual $\mathrm{GWSA}_{\mathrm{res}}$ estimation}
+To respect the native $\sim 300$-km ($\sim 100{,}000\,\mathrm{km}^2$) spatial resolution of GRACE/GRACE-FO mascons, we avoided sub-basin oversampling and constructed 196 contiguous Pfafstetter macro-basins $\geq 100{,}000\,\mathrm{km}^2$ (masking 122 smaller coastal watersheds; funnel: 196 geometric $\rightarrow 194$ non-singleton FE in CPC $\rightarrow 192$ non-singleton FE in ERA5 4-layer) alongside 1,454 non-overlapping $3^\circ\times 3^\circ$ grid blocks. Across CSR RL06.3, JPL RL06.3 CRI, and NASA GSFC RL06v2.0, residual groundwater storage estimates ($\mathrm{GWSA}_{\mathrm{res}} = \mathrm{TWSA}-\mathrm{SMSA}-\mathrm{SWEA}-\mathrm{SWSA}$) with analytical error-propagated inverse-variance weighting ($P_{u,m}^2 / [\sigma_{\mathrm{TWSA},u}^2+\sigma_{\mathrm{SMSA},u}^2]$) confirm robust post-drought deluge retention losses across 1-month and 1--2-month lags, $\geq 65{,}000$ to $\geq 150{,}000\,\mathrm{km}^2$ footprints, and $5^\circ$ and $10^\circ$ spatial cluster grids (Supplementary Table~5, Supplementary Fig.~10).
 
-\section{Supplementary Note 3: Wall-to-Wall Global GRACE/GRACE-FO Closure and Exact Logarithmic Attribution}
-Pairing monthly $0.25^\circ$ CSR RL06.3\cite{Save2016CSRMascon} and JPL RL06.3 CRI\cite{Watkins2015JPLMascon} mascons (April 2002 to December 2024) with six-continent daily CPC gauge precipitation expands our gravimetric closure 9-fold from 469 Caravan-nested watersheds to 4,235 FE-active global Level-05 watersheds ($N = 496,386$ wet basin-months with $P_{\mathrm{month}} \geq 20\,\mathrm{mm}$ across 775 $5^\circ$ clusters; Supplementary Table~4 and Supplementary Fig.~8). Across macro-watersheds averaging $\sim 25,000\,\mathrm{km^2}$, propagating synoptic storm systems frequently cross UTC midnight boundaries across upstream and downstream sub-grids, splitting peak rainfall across two consecutive calendar days. Consequently, while 1-month storage retention responds strongly to single-day $C_{\mathrm{mo}} = P_{\max\mathrm{1d}}/P_{\mathrm{month}}$ globally (CSR $t = -3.35$, JPL $t = -3.05$), the full sub-monthly daily Lorenz concentration index $\mathrm{Gini}_{\mathrm{mo}}$ captures 1-to-3-day storm clustering without midnight-split attenuation, yielding highly significant 1--2-month global retention losses across both CSR RL06.3 ($\beta = -0.4093$, $t = -3.57$, $P = 3.82 \times 10^{-4}$) and JPL RL06.3 CRI ($\beta = -0.5123$, $t = -4.94$, $P = 9.38 \times 10^{-7}$; 1-month JPL $t = -6.71$, $P = 3.74 \times 10^{-11}$).
+\subsection*{Supplementary Note 6 | Irrigation-deconfounded USDM relief audit and GPCC station-density verification}
+Stratifying 15,562 depleted-aquifer ($h_{t-1}<P_{25}$) county-level USDM relief well-months across 1,385 zero-to-low-irrigation reference wells ($\mathrm{ire}\leq 5\%$, mean $\mathrm{ire} = 1.34\%$) versus irrigated wells ($\mathrm{ire}>5\%$) confirms that concentrated relief leaves 71.2\% of low-irrigation reference aquifers ($\mathrm{ire}\leq 5\%$) subsurface-depleted (Two-Way Well $+$ Calendar-Month FE controlling for $P_{\mathrm{mo}}$ and $\ln P_{\mathrm{mo}}$: $t = +2.09$, $P_{\mathrm{wild}} = 0.0428$; corroborated in strict $\mathrm{ire}=0\%$, $n=504$ wells: 74.8\% unrecovered, $\Delta=+5.17$\,pp, $t=+1.92$, $P_{\mathrm{wild}}=0.0920$; Supplementary Table~6, Supplementary Fig.~9). In global precipitation trend verification (1979--2024), auditing per-cell DWD GPCC gauge counts (\texttt{numgauge}) reveals that post-2005 GTS station drop-off in sparsely gauged regions causes interpolation smoothing in raw GPCC ($-1.47\times 10^{-3}\,\mathrm{dec}^{-1}$); restricting strictly to 1,636 continuously in-situ-gauged GPCC basins recovers $+1.95\times 10^{-3}\,\mathrm{dec}^{-1}$ ($P_{\mathrm{wild}} = 0.0040$), matching ECMWF ERA5 ($+1.94\times 10^{-3}\,\mathrm{dec}^{-1}$) and NOAA CPC ($+5.02\times 10^{-3}\,\mathrm{dec}^{-1}$), with 87--170\% signal retention after controlling for ENSO, PDO, and IOD (Supplementary Table~7, Supplementary Fig.~12).
 
-To attribute the observed 46-year (1979--2024) sharpening of post-drought deluge concentration without approximation error, defining mean wet-day rainfall intensity $\overline{P}_{\mathrm{wet}} = P_{15} / N_{\mathrm{wet}}$ yields the exact algebraic identity $\ln C_{15,\mathrm{1d}} = \ln(P_{\max\mathrm{1d}}/\overline{P}_{\mathrm{wet}}) - \ln N_{\mathrm{wet}}$ (maximum double-precision residual $6.66 \times 10^{-16}$ across $N = 20,797$ global post-drought deluges). Regressing all three logarithmic terms on annual watershed background temperature $T_{2\mathrm{m}}$ holding $\ln P_{15}$ fixed inside watershed-by-season fixed effects establishes exact additive partitioning: globally, $+1.759\%\,^\circ\mathrm{C}^{-1}$ ($t = +3.31$) equals $+1.622\%\,^\circ\mathrm{C}^{-1}$ from wet-day contraction ($92.24\%$, $t = +3.54$) plus $+0.137\%\,^\circ\mathrm{C}^{-1}$ from peak-to-wet-mean burst peaking ($7.76\%$); in drylands ($n = 10,300$), $+3.179\%\,^\circ\mathrm{C}^{-1}$ ($t = +3.59$) equals $87.04\%$ wet-day contraction ($+2.767\%\,^\circ\mathrm{C}^{-1}$, $t = +3.45$) plus $12.96\%$ burst peaking; and across the tropics/subtropics ($n = 7,334$), $+4.411\%\,^\circ\mathrm{C}^{-1}$ ($t = +3.70$) equals $58.92\%$ wet-day contraction ($+2.599\%\,^\circ\mathrm{C}^{-1}$, $t = +2.04$) plus $41.08\%$ convective burst peaking ($+1.812\%\,^\circ\mathrm{C}^{-1}$, $t = +2.10$).
+\subsection*{Supplementary Note 7 | Direct daily CMIP6 evaluation and ESGF native \texttt{Eday/mrros} audit}
+Eliminating monthly \texttt{Lmon} surface-runoff ratios completely, we applied our exact Caravan universal-timeline daily low-flow, Lyne--Hollick, and Eckhardt pipelines directly to continuous \texttt{day/mrro} across 11 CMIP6 ESMs (1/11 filter-free and 2/11 recursive baseflow models significant) and independently retrieved native daily surface runoff (\texttt{Eday/mrros}) from open-HTTP ESGF nodes for MPI-ESM1-2-LR, MPI-ESM-1-2-HAM (JSBACH~3.2), and NorESM2-LM (CLM5.0). Despite strong simulated surface-runoff peak amplification ($t = +7.1$ to $+10.5$), 0 of 3 models reproduced a significant negative Stage-III Wald phase reversal in strictly unclamped native daily subsurface drainage (\texttt{mrro}$-$\texttt{mrros}; identical to $\max(0,\texttt{mrro}-\texttt{mrros})$ within $\leq 4\times 10^{-5}$ as \texttt{mrros}$>$\texttt{mrro} on $\leq 2.79\%$ of active spell-days), pointing to parameterized convection drizzle inflation ($N_{\mathrm{wet}} = 9.96\text{--}11.02\,\mathrm{d}$) and simplified one-dimensional free-drainage soil columns (Supplementary Table~8, Supplementary Figs.~13--14).
 
-\clearpage
-
-\section{Supplementary Note 4: Deconfounding the USDM Operational Mirage from Anthropogenic Irrigation Pumping}
-A key physical question is whether high post-relief groundwater drought persistence ($71.8\%$ of depleted boreholes remaining $< P_{25}$ and $76.7\%$ unrecovered or declining under whiplash relief $C_{\mathrm{mo}} \geq 0.40$, versus $63.8\%$ under soaking relief $C_{\mathrm{mo}} < 0.25$) reflects natural infiltration-excess shunting or agricultural groundwater pumping during warm dry seasons. We performed two rigorous deconfounding tests across the 15,562 drought-depleted USDM relief well-months (1,654 wells across 699 counties; Supplementary Table~5). First, spatially linking every borehole to BasinATLAS Level-08 surrounding irrigated area extent (\texttt{ire\_pc\_sse}) and isolating \textbf{1,385 zero-or-low-irrigation reference boreholes} ($\mathrm{ire\_pct} \leq 5\%$, mean $1.3\%$; $n = 12,385$ relief well-months) reveals virtually identical concentration-driven aquifer persistence: $71.15\%$ remain in groundwater drought ($< P_{25}$; $76.00\%$ combined mirage) after concentrated whiplash relief compared with $63.93\%$ ($71.71\%$ combined) after distributed soaking relief. Second, formal two-way additive fixed-effects regressions (\texttt{Well FE + Calendar-Month FE}, absorbing both site-specific hydrogeology/pumping baselines and the seasonal irrigation cycle while controlling for $P_{\mathrm{month}}$ and $\ln P_{\mathrm{month}}$) confirm statistically significant mirage escalation with $C_{\mathrm{mo}}$ across all USDM boreholes ($+3.04\,\mathrm{pp}$ per $+0.25\,C_{\mathrm{mo}}$, $t = +2.08$, $P = 0.0442$) and specifically within unpumped reference boreholes ($+2.96\,\mathrm{pp}$, $t = +2.09$, $P = 0.0428$; calendar-month FE $t = +2.23$ to $+2.57$, $P = 0.014$--$0.031$). On daily drought-termination events in unpumped reference boreholes ($n = 5,542$ events across 1,174 wells), Stage-III concentration ($\geq P_{90}$, $n = 1,723$) elevates persistent groundwater drought by $+6.58\,\mathrm{pp}$ per $+0.25\,C_{15}$ ($t = +3.53$, $P = 0.0012$) and combined mirage by $+9.18\,\mathrm{pp}$ ($t = +3.08$, $P = 0.0040$), proving that natural vadose-zone bypass drives the operational mirage.
+\subsection*{Supplementary Note 8 | Cap-free Sobol global sensitivity and dynamic ISIMIP3b population exposure}
+All arbitrary 85\% response caps and per-capita domestic-supply conversions were eliminated. Constrained warming-driven recovery attenuation was propagated across 10,000 Monte Carlo draws and 16,384 Saltelli--Jansen Sobol evaluations across specific-yield-free river baseflow, spatially heterogeneous unconfined aquifer $S_{y,b}\in[0.035,0.145]$ (Supplementary Fig.~15), and specific-yield-free 300-km GRACE $\mathrm{GWSA}_{\mathrm{res}}$. Inter-model CMIP6 structure ($S_{T} = 0.630\text{--}0.820$) and Quiet-versus-Unfiltered empirical slope uncertainty ($S_{T} = 0.342\text{--}0.377$) account for the dominant variance shares, whereas response bounding ($S_{T} = 0.000$) and $P^*$ threshold uncertainty ($S_{T} = 0.007$) are negligible. Non-overlapping mass-conserving aggregation of ISIMIP3b dynamic gridded SSP2 and SSP5 populations onto 4,241 active watersheds ($r = 0.9939$ vs HydroATLAS 2010) confirms that pure climate change explains 58--89\% of projected compound whiplash exposure increases (Supplementary Table~9, Supplementary Fig.~16).
 
 \clearpage
-
-\section{Supplementary Note 5: Physical Mass-Balance Conservation Symmetry Across 241 ResOpsUS Reservoirs}
-For every 15-day storm inflow window across 241 daily-operated ResOpsUS dams ($N = 70,878$ spells\cite{Steyaert2022ResOpsUS}), mass conservation dictates $\Delta S_{15}/I_{15} + O_{15}/I_{15} = 1 - \xi_{15}/I_{15}$, where $\xi_{15}$ is minor open-water seepage and direct lake-surface residual (Extended Data Fig.~5b). Differentiating with respect to inflow concentration $C_{15,\mathrm{2d}}$ yields $\beta_{\mathrm{capture}} + \beta_{\mathrm{release}} \approx 0$. Independent within-(dam $\times$ season) FE regressions verify this physical symmetry: in 124 multi-year dams ($\tau_{\mathrm{res}} \geq 0.5\,\mathrm{yr}$), escalating from Moderate ($P_{50}$--$P_{80}$) to Extreme ($\geq P_{92}$) post-drought inflows collapses $\beta_{\mathrm{capture}}$ from $+0.355$ ($t = +2.58$) to $+0.037$ ($t = +0.21$) while flipping $\beta_{\mathrm{release}}$ by $\Delta\beta = +0.698$ ($t_{\mathrm{Wald}} = +3.95$, $P = 1.33 \times 10^{-4}$) as operators execute mandatory flood-control releases. Across seasonal buffer dams ($\tau_{\mathrm{res}} < 0.5\,\mathrm{yr}$, $n = 117$), limited live storage capacity relative to mean annual inflow forces rapid pass-through of extreme concentrated pulses once conservation pools reach flood-rule elevations, demonstrating that static calendar rule curves structurally amplify downstream flash-flood peaks while forfeiting post-drought carryover storage.
-
-\clearpage
-
-\section{Supplementary Note 6: Design and Jackknife Stability of the 64-Specification Econometric Multiverse}
-Our 64-specification multiverse (48 Tier~1 river specifications and 16 Tier~2 borehole specifications; Supplementary Table~6) varies six analytical choices: wet-spell duration (10, 15, 21\,d), quiet recession buffer (7, 10, 14\,d), seasonal antecedent drought threshold ($P_{20}, P_{25}, P_{30}$), sub-spell concentration index ($C_{\mathrm{1d}}, C_{\mathrm{2d}}$, Lorenz Gini), subsurface metric (filter-free low-flow, Lyne--Hollick baseflow, Eckhardt baseflow and borehole $\Delta h/P_{15}$) and human regulation sample (all sites versus strictly natural $\mathrm{DOR} \leq 5\%$). Overall, 63 of 64 specifications ($98.44\%$) yield negative post-drought deluge slopes (100\% of river and natural-basin specifications). Leave-one-subdataset-out post-drought deluge FE regressions across the 5,199-gauge river network confirm strictly negative slopes across every omitted cohort (Extreme $\geq P_{92}$: $\beta \in [-0.125, -0.076]$, $t \in [-4.25, -2.70]$; Heavy $P_{80}$--$P_{92}$: $\beta \in [-0.065, -0.045]$, $t \in [-3.61, -2.37]$), alongside leave-one-continent-out GRACE stability (Supplementary Fig.~11).
+\section*{Supplementary Tables}
+\setcounter{table}{0}
+\renewcommand{\tablename}{Supplementary Table}
+\vspace{0.3em}
+\input{tables/supp_tables_s1_to_s9.tex}
 
 \clearpage
-
-\section{Supplementary Note 7: Spatially Heterogeneous Specific Yield $S_{y,b}$, Triple Global Constraints and Warming-Marginal Surge Decomposition}
-Auditing Pangeo-CMIP6 excluded \texttt{MIROC6} ($mrros \equiv mrro$ across $59.5\%$ of active wet land cells; Supplementary Table~7 and Supplementary Fig.~12a) and \texttt{ACCESS-CM2} (\texttt{ssp585} covers 2251--2300 only), locking 10 verified ESMs with exact 1850--2100 \texttt{Amon/tas} $+1.5\,^\circ\mathrm{C}$, $+2.0\,^\circ\mathrm{C}$ and $+3.0\,^\circ\mathrm{C}$ GWL windows (Supplementary Fig.~13). To overcome uniform-$S_y$ extrapolation uncertainty, we derived watershed-specific unconfined specific yield $S_{y,b} \in [0.044, 0.142]$ (area-weighted global mean $0.0800$) across all 4,241 active watersheds from BasinATLAS sand, silt/loam, clay and karst carbonate fractions. Across all heavy wet spells exceeding $P^*$, three independent global constraints converge tightly under late-century SSP5-8.5 (Supplementary Table~8): (1) spatially heterogeneous $S_{y,b}$ aquifer debt reaches $121.24\,\mathrm{km^3\,yr^{-1}}$ ($3.32\,$B WHO domestic equivalents; $113.91\,\mathrm{km^3\,yr^{-1}}$ under SSP2-4.5); (2) uniform $S_y = 0.08$ yields $121.61\,\mathrm{km^3\,yr^{-1}}$ ($3.33\,$B); and (3) six-continent wall-to-wall GRACE gravimetric retention ($\beta = -0.2469$) yields $122.43\,\mathrm{km^3\,yr^{-1}}$ ($3.35\,$B), bracketed conservatively below by four-continent river baseflow ($80.53\,\mathrm{km^3\,yr^{-1}}$, $2.21\,$B, reflecting partial alluvial floodplain re-infiltration between $P^* = 0.63$ and $P^* = 0.74$). Decomposing total phantom debt into historical structural ESM baseline error ($99.60\,\mathrm{km^3\,yr^{-1}}$ under $S_{y,b}$) plus pure climate-change marginal amplification ($\Delta V_{\mathrm{warm}}$) reveals a monotonic warming surge from $+5.50\,\mathrm{km^3\,yr^{-1}}$ ($+4.7\%$, 9/10 ESMs) at $+1.5\,^\circ\mathrm{C}$, $+8.65\,\mathrm{km^3\,yr^{-1}}$ ($+9.0\%$) at $+2.0\,^\circ\mathrm{C}$ and $+16.19\,\mathrm{km^3\,yr^{-1}}$ ($+17.7\%$) at $+3.0\,^\circ\mathrm{C}$ to $+26.61\,\mathrm{km^3\,yr^{-1}}$ ($+26.8\%$, 10/10 ESMs positive, $+729$ million people's annual domestic supply; $+32.00\,\mathrm{km^3\,yr^{-1}}$ or $+35.8\%$ under GRACE) under SSP5-8.5.
-
-\clearpage
-\section{Supplementary Tables 1--8}
-\input{tables/supp_tables_s1_to_s8}
-
-\clearpage
-\section{Supplementary Figures 1--16}
-\vspace{4pt}
-\noindent\begin{minipage}{\textwidth}
+\section*{Supplementary Figures}
+\setcounter{figure}{0}
+\renewcommand{\figurename}{Supplementary Fig.}
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig1_Global_Observational_ECDF_Diagnostics.pdf}
-\captionof{figure}{\textbf{Supplementary Fig. 1 | Global observational ECDF diagnostics across 5,199 rivers, 1,817 boreholes and 4,229 six-continent CPC watersheds.} Empirical cumulative distribution functions (ECDFs) for 15-day wet-spell accumulation $P_{15}$ (\textbf{a}), sub-spell daily rainfall concentration $C_{15,\mathrm{1d}}$ showing the $0.40$ high-concentration whiplash threshold (\textbf{b}), 10-day post-spell recession buffer rainfall $P_{\mathrm{tail}}$ verifying the $\leq 15\,\mathrm{mm}$ quiet-recession ceiling (\textbf{c}) and non-overlapping wet spells per monitoring site (\textbf{d}).}
-\end{minipage}
-\clearpage
-\begin{figure}[p]
-\centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig2_Quantile20_vs_Nominal20_Phase_Curves.pdf}
-\caption{\textbf{Supplementary Fig. 2 | Invariance of 20-bin phase-transition curves to empirical quantile versus fixed nominal percentile binning.} Within-(station $\times$ season) FE concentration slopes ($\beta_{C15}$) comparing 20 equal-sample empirical quantile bins (\texttt{Quantile20}) against 20 nominal seasonal percentile intervals (\texttt{NominalPct20}) for post-drought sustained low-flow (\textbf{a}), post-drought perennial baseflow (\textbf{b}), storm flood-peak efficiency (\textbf{c}) and borehole head efficiency (\textbf{d}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig1_Global_Observational_Tier_Map.pdf}
+\caption{Global observational tier map transparently delineating four-continent daily river gauges (5,199 stations), three-continent daily boreholes (2,475 stations across CONUS, Australia, and Great Britain), 241 CONUS reservoirs, and six-continent native-footprint GRACE macro-basins ($\geq 100{,}000\,\mathrm{km}^2$).}
+\label{sfig:1}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig3_Polar_Seasonal_Whiplash_Roses.pdf}
-\caption{\textbf{Supplementary Fig. 3 | Polar seasonal rose diagrams of post-drought deluge concentration and occurrence across meteorological seasons.} Seasonal decomposition across DJF, MAM, JJA and SON for mean post-drought deluge daily concentration $C_{15,\mathrm{1d}}$ across global rivers (5,199), boreholes (1,817) and six-continent CPC watersheds (4,229; \textbf{a}) and continental seasonal occurrence shares across Asia, North America, Australia/Oceania and South America (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig2_LatBand_x_Season_Concentration_Heatmap.pdf}
+\caption{Two-dimensional latitude-band by season heatmap of observed post-drought deluge concentration ($C_{15,\mathrm{1d}}$) across five global latitude bands and four boreal/austral seasons.}
+\label{sfig:2}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig4_Six_Region_River_Phase_Curves_with_Australia.pdf}
-\caption{\textbf{Supplementary Fig. 4 | Post-drought regional river phase-transition curves across six global cohorts including Australia (CAMELS-AUS v2).} Post-drought ($\mathrm{ant90}\leq P_{25}$) within-(station $\times$ season) FE slopes ($\pm 1$ $5^\circ$ cluster s.e.) across Light ($<P_{50}$), Moderate ($P_{50}$--$P_{80}$), Heavy ($P_{80}$--$P_{92}$) and Extreme ($\geq P_{92}$) spells contrasting sustained low-flow attenuation ($Q_{\mathrm{low}}$, navy) against flood-peak amplification ($Q_{\mathrm{peak}}$, terracotta) across North America ($n=2,944$), Australia ($n=561$), South America ($n=812$), Atlantic Europe ($n=387$), Central Europe ($n=490$) and the pooled 5,199-gauge global panel.}
+\includegraphics[width=0.92\textwidth]{Supp_Fig3_Regional_River_4Stratum_Heatmap_and_Curves.pdf}
+\caption{Six-cohort by four-stratum post-drought river low-flow slope heatmap (\textbf{a}) and cross-continent Stage-III convergence curves (\textbf{b}) across Atlantic Europe, Australia, Central Europe, North America, South America, and the global pooled cohort.}
+\label{sfig:3}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig5_Soil_and_Terrain_Moderation_Dumbbells.pdf}
-\caption{\textbf{Supplementary Fig. 5 | Connected dumbbell moderation of river perennial baseflow and flood-peak scaling across soil texture and terrain.} Post-drought deluge ($\mathrm{ant90}\leq P_{25}, P_{15}\geq P_{80}$) within-(station $\times$ season) FE slopes contrasting low-half (steel blue) versus high-half (terracotta) physical regimes for perennial Lyne--Hollick baseflow (\textbf{a}) and storm flood-peak efficiency (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig4_Baseflow_Filter_Concordance.pdf}
+\caption{Concordance between filter-free sustained low-flow ($y_{\mathrm{qlow}}$) and three-pass Lyne--Hollick ($y_{\mathrm{qb,lh}}$) baseflow across Quiet and Unfiltered IRF protocols ($\pm 95\%$ cluster CI and $P_{\mathrm{wild}}$).}
+\label{sfig:4}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig6_Borehole_Recharge_Failure_Curves.pdf}
-\caption{\textbf{Supplementary Fig. 6 | Borehole aquifer binary recharge-failure probability curves and soil-texture stratification.} Within-(well $\times$ season) FE slopes ($\pm 1$ $5^\circ$ cluster s.e.) on binary aquifer recharge failure ($\Pr[\Delta h \leq 0]$) across storm volume deciles (\textbf{a}) and empirical failure trajectories across storm tiers stratified by topsoil sand fraction (\textbf{b}; $N = 81,770$ FE spells across 1,817 active wells).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig5_WildBootstrap_and_BH_FDR_Matrix.pdf}
+\caption{Comparison of 2,000-replication Rademacher wild cluster bootstrap $P_{\mathrm{wild}}$ values and Benjamini--Hochberg false discovery rate $q$-values across all 19 pre-specified primary hypotheses.}
+\label{sfig:5}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig7_USDM_Operational_Relief_Mirage_Diagnostics.pdf}
-\caption{\textbf{Supplementary Fig. 7 | Official US Drought Monitor (USDM) operational county drought-relief groundwater mirage diagnostics.} Percentage of in-situ CONUS boreholes remaining in groundwater drought ($h_{m+1} < P_{25}$; \textbf{a}) or experiencing combined operational mirage ($h_{m+1} < P_{25}$ or $\Delta h \leq 0$; \textbf{b}) following official county USDM drought-relief months ($\Delta\mathrm{DSCI} \leq -50$ or $\mathrm{D2}$--$\mathrm{D4}$ retreat, 2000--2024) across sub-monthly rainfall concentration $C_{\mathrm{mo}}$ tiers ($n = 37,274$ all relief well-months; $n = 15,562$ initially drought-depleted aquifer months).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig6_C15_Cutoff_x_Duration_Heatmap.pdf}
+\caption{Two-dimensional stability heatmap of cluster-robust $t$-statistics across high-concentration whiplash thresholds ($C_{15,\mathrm{1d}}\geq 0.30$ to $0.50$) and hydrological cohorts.}
+\label{sfig:6}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig8_Six_Continent_GRACE_Forest_Intervals.pdf}
-\caption{\textbf{Supplementary Fig. 8 | Global, six-continent and dryland GRACE/GRACE-FO storage retention closure across CSR RL06.3 and JPL RL06.3 CRI.} Within-(basin $\times$ calendar-month) FE slopes ($\pm 95\%$ $5^\circ$ cluster CIs) of 1--2-month TWSA retention efficiency on $\mathrm{Gini}_{\mathrm{mo}}$ during post-drought deluge months across 4,235 global FE watersheds, individual continents and global drylands ($P/\mathrm{PET} < 0.65$).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig7_3Continent_Standalone_Borehole_Curves.pdf}
+\caption{Standalone storm-volume water-table efficiency curves ($\pm 95\%$ cluster CI, Unfiltered IRF) across all four daily borehole cohorts: Australia BoM ($n=263$), Great Britain UK EA ($n=395$), CONUS USGS ($n=1{,}817$), and the pooled three-continent ensemble ($n=2{,}475$).}
+\label{sfig:7}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig9_Balanced_Cohort_Zero_Attrition_Proof.pdf}
-\caption{\textbf{Supplementary Fig. 9 | Strictly balanced historical cohort trajectories proving zero post-2015 station-attrition artefacts.} Five-year centred mean post-drought deluge concentration $C_{15,\mathrm{1d}}$ (\textbf{a}) and annual active site counts (\textbf{b}) comparing the strictly balanced 4,238-watershed global six-continent CPC cohort (1979--2024) against 433 strictly balanced daily river gauges (1980--2020).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig8_Subdaily_PerUnit_and_Standardized_Scaling.pdf}
+\caption{Per-unit-concentration subsurface attenuation across 1-h, 3-h, 6-h, rolling 24-h, and calendar 24-h burst windows showing $5\times$ steeper river baseflow losses (\textbf{a}) and strong 1--3\,h Hortonian amplification in moderate aquifer storms (\textbf{b}).}
+\label{sfig:8}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig10_Six_Continent_Epoch_Slopegraphs.pdf}
-\caption{\textbf{Supplementary Fig. 10 | Six-continent multi-decadal slopegraphs of post-drought deluge concentration and whiplash frequency.} Paired within-watershed epoch transitions from 1979--2001 to 2002--2024 across Africa, Asia, Australia/Oceania, Europe, North America and South America for post-drought deluge $C_{15,\mathrm{1d}}$ (\textbf{a}) and high-concentration whiplash frequency (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig9_USDM_Irrigation_Deconfounded_FE.pdf}
+\caption{Two-way Well $+$ Calendar-Month fixed-effects USDM operational relief regressions across zero-to-low-irrigation reference boreholes ($\mathrm{ire}\leq 5\%$) versus irrigated aquifers ($\mathrm{ire}>5\%$).}
+\label{sfig:9}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig11_Leave_One_Region_Out_Jackknife.pdf}
-\caption{\textbf{Supplementary Fig. 11 | Leave-one-subdataset-out river FE and leave-one-continent-out GRACE jackknife stability audit.} Strictly negative post-drought deluge ($\mathrm{ant90}\leq P_{25}$, Heavy $P_{80}$--$P_{92}$ and Extreme $\geq P_{92}$) within-(station $\times$ season) FE low-flow attenuation slopes ($\pm 95\%$ $5^\circ$ cluster CIs) when sequentially dropping each regional river subdataset from the 5,199-gauge global network (all 6 jackknife slopes $<0$; \textbf{a}) and stability of global GRACE $\beta_{\mathrm{Gini}}$ ($\pm 95\%$ cluster CIs) when sequentially dropping each of the six inhabited continents (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig10_GRACE_3Center_Hexbin_and_SpreadMap.pdf}
+\caption{Inter-center GRACE mascon hexbin concordance between CSR RL06.3 and NASA GSFC RL06v2.0 (\textbf{a}) and global spatial distribution of inter-center standard deviation across CSR, JPL, and GSFC on 1,454 non-overlapping $3^\circ\times 3^\circ$ grid blocks (\textbf{b}).}
+\label{sfig:10}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig12_CMIP6_Partitioning_QC_and_Resolution_Smearing.pdf}
-\caption{\textbf{Supplementary Fig. 12 | CMIP6 land-runoff partitioning quality-control audit and horizontal resolution smearing scaling.} Share of active wet land grid cells exhibiting identical surface and total runoff ($mrros \equiv mrro$), illustrating the 59.5\% pathology excluding \texttt{MIROC6} (\textbf{a}), and linear scaling of historical deluge $C_{15,\mathrm{1d}}$ smearing bias against native ESM equatorial grid-cell area across the 10 active models (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig11_LOCO_River_and_GRACE_Jackknife.pdf}
+\caption{Leave-one-cohort-out (LOCO) jackknife stability of global post-drought extreme-deluge river low-flow slopes ($\pm 95\%$ cluster CI; 6/6 cohorts strictly negative below zero).}
+\label{sfig:11}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig13_CMIP6_Global_TAS_and_GWL_Crossings.pdf}
-\caption{\textbf{Supplementary Fig. 13 | CMIP6 10-ESM global mean surface air temperature trajectories and $+1.5/+2.0/+3.0\,^\circ\mathrm{C}$ GWL crossings (1850--2100).} Twenty-year centred $\cos(\text{lat})$-weighted global mean $\Delta\mathrm{TAS}$ trajectories relative to the 1850--1900 pre-industrial baseline across all 10 active CMIP6 ESMs under SSP2-4.5 (\textbf{a}) and SSP5-8.5 (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig12_CrossDataset_Unconstrained_Attribution.pdf}
+\caption{Cross-dataset comparison (NOAA CPC, ECMWF ERA5, and continuously gauged DWD GPCC) of unconstrained dryland warming sensitivities for peak-day rainfall, wet-day contraction, remainder rainfall, and net concentration sharpening (ENSO $+$ PDO $+$ IOD controlled).}
+\label{sfig:12}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig14_CMIP6_10ESM_Global_Projection_Map_Atlas.pdf}
-\caption{\textbf{Supplementary Fig. 14 | Individual global Robinson projection map atlas across all 10 active CMIP6 Earth system models.} Model-by-model late-century (SSP5-8.5, 2071--2100) heavy-spell sub-spell rainfall concentration $C_{15,\mathrm{1d}}$ ($P_{15} \geq P^* = 0.63$) projected across all 4,241 active global Level-05 watersheds.}
+\includegraphics[width=0.92\textwidth]{Supp_Fig13_Native_Eday_mrros_Surface_vs_Subsurface.pdf}
+\caption{Direct comparison of native daily ESGF \texttt{Eday/mrros} surface flood-peak $t$-statistics ($t=+7.1$ to $+10.5$) versus native subsurface drainage (\texttt{mrro}$-$\texttt{mrros}) and Lyne--Hollick baseflow insensitivity in MPI-ESM1-2-LR, MPI-ESM-1-2-HAM, and NorESM2-LM.}
+\label{sfig:13}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig15_Leave_One_Model_Out_and_DirectRunoff_Check.pdf}
-\caption{\textbf{Supplementary Fig. 15 | Leave-one-ESM-out ensemble jackknife and 6-model direct daily-runoff sensitivity check.} Stability of multi-model median (and IQR) global phantom aquifer recharge when sequentially omitting each of the 10 active CMIP6 ESMs (\textbf{a}) and structural agreement between the full 10-ESM ensemble and the 6-ESM sub-ensemble archiving direct daily \texttt{mrro} across all three epochs (\textbf{b}).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig14_CMIP6_10ESM_Global_DeltaC15_Atlas.pdf}
+\caption{Individual global atlas across all ten audited CMIP6 Earth System Models showing projected late-century SSP5-8.5 shifts in post-drought deluge concentration ($\Delta C_{15,\mathrm{1d}}$, 2071--2100 minus 1985--2014).}
+\label{sfig:14}
 \end{figure}
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures_v2/supplementary/Supp_Fig16_Specific_Yield_Sensitivity_Fan.pdf}
-\caption{\textbf{Supplementary Fig. 16 | Parametric sensitivity of global all-deluge phantom aquifer debt across unconfined specific yield $S_y$.} Continuous scaling of global late-century all-deluge annualized phantom groundwater debt ($\mathrm{km^3\,yr^{-1}}$, median and 10-ESM IQR ribbons; \textbf{a}) and equivalent WHO/UN annual domestic water supply (billions of people; \textbf{b}) across unconfined aquifer specific yield $S_y \in [0.03, 0.15]$ under SSP2-4.5 and SSP5-8.5, anchoring our spatially heterogeneous $S_{y,b}$ field ($113.9$--$121.2\,\mathrm{km^3\,yr^{-1}}$).}
+\includegraphics[width=0.92\textwidth]{Supp_Fig15_Spatially_Heterogeneous_Specific_Yield_Map.pdf}
+\caption{Global map of physically bounded, spatially heterogeneous unconfined specific yield ($S_{y,b}\in[0.035,0.145]$, area-weighted mean $0.080$) parameterized from BasinATLAS sand, clay, and karst attributes across 4,241 active watersheds.}
+\label{sfig:15}
 \end{figure}
 \clearpage
-
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{Supp_Fig16_Sobol_Interaction_Matrix_and_Cumulative_Exposure.pdf}
+\caption{Saltelli--Jansen first-order ($S_1$) versus total-order ($S_T$) Sobol interaction diagnostics (\textbf{a}) and cumulative dynamic ISIMIP3b SSP2 and SSP5 human exposure exceedance curves across standardized compound whiplash departure $z$-scores (\textbf{b}).}
+\label{sfig:16}
+\end{figure}
+\clearpage
 
 \end{document}

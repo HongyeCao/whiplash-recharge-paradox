@@ -2,60 +2,49 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
-\usepackage[margin=2.30cm]{geometry}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
 \usepackage{setspace}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
-
-\pagestyle{empty}
+\setstretch{1.15}
 
 \begin{document}
-\setstretch{1.13}
+\pagestyle{empty}
 
-\noindent
-\textbf{Hongye Cao$^{1,2,*}$}\\
-$^{1}$College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.\\
-$^{2}$School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.\\
-$^{*}$Corresponding author(s): \href{mailto:caohy@chd.edu.cn}{caohy@chd.edu.cn}
+\begin{flushleft}
+\textbf{Hongye Cao}\\
+College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China\\
+School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China\\
+Email: \texttt{caohy@chd.edu.cn}
+\end{flushleft}
 
-\vspace{10pt}
-\noindent
-14 December 2026
+\vspace{0.8em}
+\noindent December 15, 2026
 
-\vspace{10pt}
-\noindent
-Chief Editor and Senior Editors\\
+\vspace{0.8em}
+\noindent Chief Editor and Senior Editors\\
 \textit{Nature Climate Change}
 
-\vspace{10pt}
-\noindent
-Dear Editors,
+\vspace{0.8em}
+\noindent Dear Editors,
 
-\vspace{6pt}
-\noindent
-Please consider our Research Article entitled \textbf{``Hydroclimate whiplash flips drought-ending deluges from groundwater recovery to flash floods''} for publication in \textit{Nature Climate Change}. We are submitting this manuscript under the traditional subscription (\textbf{Hybrid Non-Open-Access}, zero article-processing charge) publishing route.
+\vspace{0.5em}
+I am pleased to submit our original Article entitled \textit{``Concentrated drought-ending rainfall amplifies flood peaks and weakens subsurface water recovery''} for consideration in \textit{Nature Climate Change} via the traditional subscription (Hybrid, non-open-access) publishing route.
 
-Across water-stressed regions worldwide, heavy storms that break multi-month droughts are widely celebrated as `drought-busters' and routinely trigger official operational drought-relief declarations. Yet anthropogenic warming is simultaneously compressing storm rainfall into narrower, high-intensity bursts. Whether this sub-spell compression aids groundwater replenishment or creates a dangerous operational mirage---erasing meteorological drought indices while starving aquifers and amplifying flash floods---has remained unresolved across the inhabited continents.
+As climate warming intensifies hydroclimate volatility, heavy drought-ending storms are still widely assumed to deliver proportional drought recovery. Combining a harmonized universal non-overlapping daily timeline across 5,199 four-continent river gauges, 2,475 three-continent daily groundwater boreholes (North America, Australia, and Great Britain), 241 multipurpose reservoirs, 272 in-situ 1-hour meteorological gauges, and three-center GRACE/GRACE-FO satellite gravimetry (CSR, JPL, and NASA GSFC) evaluated strictly at its native $\sim 300$-km footprint across 196 macro-basins ($\geq 100{,}000\,\mathrm{km}^2$; 194/192 non-singleton FE units) and 1,454 non-overlapping $3^\circ\times 3^\circ$ grid blocks, we demonstrate that sub-spell rainfall concentration drives a sharp volume-dependent hydrological phase transition.
 
-Here we unite 46 years (1979--2024) of six-continent daily gauge precipitation and 22 years of wall-to-wall CSR and JPL GRACE/GRACE-FO satellite gravimetry across 4,241 global watersheds with 5,199 daily river gauges (integrating 561 Australian catchments alongside North America, South America and Europe), 1,817 continuous daily monitoring boreholes, 241 daily-operated reservoirs and county-level US Drought Monitor (USDM) records. Absorbing station-by-season fixed effects at constant storm volume, we report four central findings:
+Below catchment infiltration thresholds, concentrated bursts mildly aid percolation. Above an empirical storm-volume threshold ($P^*\approx 0.74\text{--}0.82$), however, higher daily and sub-daily rainfall concentration simultaneously amplifies surface flood peaks ($t=+7.28$) and weakens delayed river baseflow ($P_{\mathrm{wild}}=0.0205$), upland aquifer head recovery ($P_{\mathrm{wild}}=0.0060$, while flat shallow floodplains gain overbank inundation recharge), and macro-scale residual groundwater storage retention ($\mathrm{GWSA}_{\mathrm{res}}$, $P_{\mathrm{wild}}=0.0020$). Across operational US Drought Monitor relief declarations (2000--2024), concentrated relief leaves 71.2\% of low-irrigation reference boreholes ($\mathrm{ire}\leq 5\%$; corroborated at $\mathrm{ire}=0\%$) subsurface-depleted ($P_{\mathrm{wild}}=0.0428$), extending river and aquifer recovery lags by 4.8--11.8 days.
 
-First, terrestrial water recovery undergoes a universal three-stage phase transition: daily rainfall concentration aids percolation during moderate storms, but crossing the 62nd--78th storm-volume percentiles ($P^* = 0.63$ in boreholes; $P^* = 0.74$--$0.78$ in river baseflow) flips concentrated deluges into flash-flood surges while collapsing sustained river low-flow ($t = -4.05$, $P = 7.9 \times 10^{-5}$), phreatic head recovery ($t = -3.25$), multi-year reservoir capture ($t_{\mathrm{Wald}} = +3.95$) and global six-continent gravimetric storage retention ($t = -4.94$ to $-6.71$, $P = 3.7 \times 10^{-11}$; negative across 98.4\% of a 64-specification multiverse and 100\% of natural river specifications).
+Multi-dataset 1979--2024 verification (NOAA CPC, ECMWF ERA5, and continuously in-situ-gauged DWD GPCC) confirms robust climate-mode-adjusted trends and temperature-associated sharpening of post-drought deluges after controlling for ENSO, PDO, and IOD. Yet applying our exact daily pipeline directly to CMIP6 \texttt{day/mrro} (11 ESMs) and native daily ESGF \texttt{Eday/mrros} (3 ESMs) reveals that nearly all global models miss this flood-to-subsurface reversal (1--2/11 in \texttt{day/mrro}; 0/3 in native \texttt{mrro}$-$\texttt{mrros}). Observationally constrained, cap-free projections with 16,384-evaluation Sobol variance decomposition indicate 17.6--29.7\% warming-associated recovery attenuation under SSP5-8.5, placing 2.23--4.59 billion people in watersheds experiencing severe compound whiplash departures ($z\geq 2.0$, 58--89\% driven by pure climate change under dynamic ISIMIP3b SSP2/SSP5 populations).
 
-Second, this phase flip creates an operational \textbf{`false drought termination' mirage}: concentrated drought-ending storms amplify compound flash-flood-then-drought river traps ($P = 0.033$) and Stage-III persistent aquifer drought ($t = +3.54$, $P = 0.0011$), leaving \textbf{71.8\%} of drought-depleted boreholes unrecovered ($< P_{25}$; \textbf{71.2\%} across 1,385 unpumped reference boreholes with $\leq 5\%$ surrounding irrigation; two-way fixed-effects $P = 0.043$) following official USDM county drought-relief declarations.
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. All underlying data, derived statistical ledgers, and complete reproducible analysis code are openly archived. Thank you for your time and consideration.
 
-Third, strictly balanced 1979--2024 six-continent observations reveal significant intensification of global deluge concentration and whiplash frequency ($+36.8\%$ across long-record rivers, $P = 2.4 \times 10^{-9}$; $+118\%$ in South America; $+27\%$ in Africa), with exact logarithmic decomposition proving that dynamic sub-spell wet-day contraction accounts for $92.2\%$ of global ($87.0\%$ dryland; $58.9\%$ tropical) iso-volume sharpening.
-
-Fourth, 10 quality-controlled CMIP6 Earth system models smear daily deluge concentration by $-9.0\%$ to $-18.7\%$ ($P = 2.2 \times 10^{-11}$) while 0 of 8 land-surface schemes capture the negative subsurface phase flip. Cross-validating spatially heterogeneous specific yield $S_{y,b}$ ($106.1$--$121.2\,\mathrm{km^3\,yr^{-1}}$), uniform $S_y = 0.08$ ($107.0$--$121.6\,\mathrm{km^3\,yr^{-1}}$) and six-continent GRACE gravimetry ($105.9$--$122.4\,\mathrm{km^3\,yr^{-1}}$) across $+1.5\,^\circ\mathrm{C}$, $+2.0\,^\circ\mathrm{C}$ and $+3.0\,^\circ\mathrm{C}$ Global Warming Levels and SSP5-8.5 reveals an annualized `phantom' aquifer debt equivalent to WHO basic domestic water for \textbf{2.91 to 3.32 billion people}---including a pure warming-driven marginal surge of $+26.6\,\mathrm{km^3\,yr^{-1}}$ ($+26.8\%$, 10/10 models)---across compound hotspots housing 2.19 to 2.57 billion people.
-
-This work was supported by the College of Geography and Environment at Xianyang Normal University and the School of Geological Engineering and Geomatics at Chang'an University, represents original research not under consideration elsewhere, and has been approved by the author with no competing interests. Thank you for considering our manuscript.
-
-\vspace{10pt}
-\noindent
-Sincerely,
-
-\vspace{12pt}
-\noindent
+\vspace{1.0em}
+\noindent Sincerely,\\[1.2em]
 \textbf{Hongye Cao}\\
-Corresponding Author (\href{mailto:caohy@chd.edu.cn}{caohy@chd.edu.cn})
+College of Geography and Environment, Xianyang Normal University\\
+School of Geological Engineering and Geomatics, Chang'an University
 
 \end{document}

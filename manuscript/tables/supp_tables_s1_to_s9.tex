@@ -1,0 +1,348 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Multi-tier global observational network and explicit geographic domain boundaries.} In-situ daily river gauges span four continents (North America, South America, Europe, and Australia), in-situ daily boreholes span three continents (North America, Australia, and Great Britain), reservoirs span the contiguous United States, and satellite gravimetry (CSR, JPL, and GSFC) spans all six inhabited continents strictly at native $\geq 100{,}000\,\mathrm{km}^2$ macro-basin and $3^\circ\times 3^\circ$ block footprints.}
+\label{tab:supp_s1}
+\fontsize{8.0}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} r r r r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Continental domain} & \textbf{Daily rivers} & \textbf{Daily wells} & \textbf{Well spells} & \textbf{Active L05} & \textbf{Verified observational coverage tier} \\
+\midrule
+North America (CONUS) & 2,708 & 1,817 & 167,491 & 826 & Full Triple-Tier In-Situ (Rivers + Daily Boreholes + Reservoirs) + GRACE \\
+Australia / Oceania & 561 & 263 & 22,310 & 318 & Dual In-Situ Daily (CAMELS-AUS v2 Rivers + BoM NGIS Boreholes) + GRACE \\
+Europe (incl. Great Britain) & 1,168 & 395 & 37,644 & 584 & Dual In-Situ Daily (Caravan EU/UK Rivers + UK EA mAOD Boreholes) + GRACE \\
+South America & 762 & 0 & 0 & 531 & Daily River Baseflow (CAMELS-BR/CL) + Wall-to-Wall GRACE Gravimetry (no open continental daily borehole API) \\
+Asia & 0 & 0 & 0 & 1,369 & Wall-to-Wall CPC Daily Gauge Precip + CSR/JPL GRACE Macro-Storage Closure (1,369 watersheds) \\
+Africa & 0 & 0 & 0 & 607 & Wall-to-Wall CPC Daily Gauge Precip + CSR/JPL GRACE Macro-Storage Closure (607 watersheds) \\
+\midrule
+\textbf{Global total} & \textbf{5,199} & \textbf{2,475} & \textbf{227,445} & \textbf{4,235*} & \textbf{Plus 241 CONUS dams, 196 GRACE macro-basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$), 1,454 $3^\circ\times 3^\circ$ blocks, 272 WMO 1-h gauges} \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}\scriptsize *Six tiny island watersheds lack valid 0.5$^\circ$ CPC gauge overlap, leaving 4,235 of 4,241 active watersheds in daily CPC/GRACE panels; primary GRACE inference strictly aggregates to 196 contiguous macro-basins $\geq 100{,}000\,\mathrm{km}^2$ (masking 122 smaller coastal basins) and 1,454 non-overlapping $3^\circ\times 3^\circ$ grid blocks (macro-basin sample funnel: 196 geometric $\geq 100{,}000\,\mathrm{km}^2 \rightarrow 194$ non-singleton FE in CPC 2002--2024 $\rightarrow 192$ non-singleton FE in ERA5 4-layer 2002--2022). Across the 2,475 three-continent daily boreholes, 227,445 storm spells are detected overall and 227,416 retain complete $[t+25,t+34]$ delayed hydraulic-head evaluation windows.\end{flushleft}
+\end{table}
+\clearpage
+
+\begin{landscape}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.4cm} l >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.4cm} r r r r r @{}}
+\caption{\textbf{Universal-timeline Quiet vs Unfiltered All-Spell IRF and multi-horizon fixed-effects regressions.} All models absorb Station$\times$Season fixed effects and flexible storm-volume controls ($P_{15}$, $\ln P_{15}$, and distributed-lag post-spell rainfall covariates under Unfiltered IRF). Two-sided $P_{\mathrm{wild}}$ values derive from 2,000-replication Rademacher wild cluster bootstrap across $5^\circ\times 5^\circ$ clusters. Strict $\geq 68$-day zero-overlap declustering confirms Quiet river low-flow attenuation through $[t+25,t+34]$ ($t=-2.56$, $P_{\mathrm{wild}}=0.014$), $[t+35,t+45]$ ($t=-4.25$, $P_{\mathrm{wild}}=0.001$), and $[t+46,t+60]$ ($t=-5.53$, $P_{\mathrm{wild}}=0.001$) and Unfiltered borehole attenuation through $[t+25,t+34]$ ($t=-2.19$, $P_{\mathrm{wild}}=0.020$) and $[t+35,t+45]$ ($t=-2.09$, $P_{\mathrm{wild}}=0.030$). For ResOpsUS multi-year dams, dam-level clustering (87 dams) yields $P_{\mathrm{wild}}=0.0705$ (outflow) and $0.0935$ (capture).}\label{tab:supp_s2}\\
+\toprule
+\textbf{Cohort} & \textbf{Protocol} & \textbf{Response metric} & \textbf{Cell / contrast} & \textbf{Cell $N$} & \textbf{Clust.} & \textbf{$\beta$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+\endfirsthead
+\caption*{\textbf{Supplementary Table 2 (continued).}}\\
+\toprule
+\textbf{Cohort} & \textbf{Protocol} & \textbf{Response metric} & \textbf{Cell / contrast} & \textbf{Cell $N$} & \textbf{Clust.} & \textbf{$\beta$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Global rivers (5,199) & Quiet & Flood peak ($y_{\mathrm{qpeak}}$) & Post-drought extreme ($\geq P_{92}$) & 35,808 & 172 & $+0.0333$ & $+4.34$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Flood peak ($y_{\mathrm{qpeak}}$) & Post-drought extreme ($\geq P_{92}$) & 84,714 & 172 & $+0.0526$ & $+7.28$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Flood peak ($y_{\mathrm{qpeak}}$) & Wald extreme minus moderate & 183,464 & 172 & $+0.0311$ & $+4.11$ & $0.0005$ \\
+Global rivers (5,199) & Quiet & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 35,808 & 172 & $-0.0835$ & $-3.44$ & $0.0005$ \\
+Global rivers (5,199) & Quiet & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Wald extreme minus moderate & 104,933 & 172 & $-0.0875$ & $-3.60$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 84,714 & 172 & $-0.0437$ & $-2.33$ & $0.041$ \\
+Global rivers (5,199) & Unfiltered & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Wald extreme minus moderate & 183,464 & 172 & $-0.0396$ & $-2.09$ & $0.043$ \\
+Global rivers (5,199) & Quiet & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 35,476 & 172 & $-0.0519$ & $-3.72$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 83,893 & 172 & $-0.0394$ & $-2.69$ & $0.020$ \\
+Global rivers (5,199) & Unfiltered & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & Wald extreme minus moderate & 181,316 & 172 & $-0.0402$ & $-3.67$ & $0.0025$ \\
+Global rivers (5,199) & Quiet & Low-flow ($y_{\mathrm{qlow},35\text{--}45}$) & Post-drought extreme ($\geq P_{92}$) & 35,797 & 172 & $-0.0865$ & $-5.35$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Low-flow ($y_{\mathrm{qlow},35\text{--}45}$) & Post-drought extreme ($\geq P_{92}$) & 84,692 & 172 & $-0.0446$ & $-2.25$ & $0.044$ \\
+Global rivers (5,199) & Quiet & Low-flow ($y_{\mathrm{qlow},46\text{--}60}$) & Post-drought extreme ($\geq P_{92}$) & 35,722 & 172 & $-0.0902$ & $-6.04$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Low-flow ($y_{\mathrm{qlow},46\text{--}60}$) & Post-drought extreme ($\geq P_{92}$) & 84,567 & 172 & $+0.0027$ & $+0.08$ & $0.963$ \\
+Global rivers (5,199) & Quiet & Recovery lag ($<P_{25}$, d) & Post-drought extreme ($\geq P_{92}$) & 35,808 & 172 & $+6.7656$ & $+4.44$ & $0.0005$ \\
+Global rivers (5,199) & Unfiltered & Recovery lag ($<P_{25}$, d) & Post-drought extreme ($\geq P_{92}$) & 84,714 & 172 & $+4.7787$ & $+5.67$ & $0.0005$ \\
+Natural rivers ($\mathrm{DOR}\leq 5\%$) & Quiet & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 28,014 & 170 & $-0.0774$ & $-3.52$ & $0.0005$ \\
+Natural rivers ($\mathrm{DOR}\leq 5\%$) & Unfiltered & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 67,383 & 170 & $-0.0397$ & $-2.12$ & $0.059$ \\
+Australia rivers (561) & Unfiltered & Low-flow ($y_{\mathrm{qlow},25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 8,638 & 30 & $-0.0277$ & $-2.06$ & $0.072$ \\
+CONUS USGS boreholes (1,817) & Quiet & Head eff. ($y_{\Delta h,25\text{--}34}$) & Post-drought heavy ($P_{80}\text{--}P_{92}$) & 8,798 & 43 & $-4.5534$ & $-3.38$ & $0.0020$ \\
+CONUS USGS boreholes (1,817) & Quiet & Head eff. ($y_{\Delta h,25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 7,671 & 43 & $-2.8612$ & $-2.77$ & $0.014$ \\
+CONUS USGS boreholes (1,817) & Unfiltered & Head eff. ($y_{\Delta h,25\text{--}34}$) & Post-drought heavy ($P_{80}\text{--}P_{92}$) & 13,871 & 43 & $-2.1877$ & $-2.66$ & $0.017$ \\
+CONUS USGS boreholes (1,817) & Unfiltered & Head eff. ($y_{\Delta h,25\text{--}34}$) & Post-drought extreme ($\geq P_{92}$) & 14,589 & 43 & $-2.5017$ & $-4.37$ & $0.0005$ \\
+CONUS USGS boreholes (1,817) & Unfiltered & Recovery lag ($<P_{25}$, d) & Wald extreme minus moderate & 31,118 & 43 & $+11.7810$ & $+3.02$ & $0.020$ \\
+Multi-year dams (124) & Unfiltered & Storage capture ($\Delta S/I$) & Wald heavy minus moderate & 921 & 23 & $-0.5134$ & $-1.96$ & $0.112$ \\
+Multi-year dams (124) & Unfiltered & Outflow release ($O/I$) & Wald heavy minus moderate & 922 & 23 & $+0.4798$ & $+2.10$ & $0.079$ \\
+\end{longtable}
+\end{landscape}
+\clearpage
+
+\begin{landscape}
+\begin{table}[t]
+\centering
+\caption{\textbf{Resolution of borehole extreme-tail ($\geq P_{92}$) behavior across upland vadose vs shallow riparian aquifers, Hansen--Davies supremum-Wald threshold tests, and independent non-CONUS daily borehole cohorts.} All estimates use the universal $[t+25,t+34]$ evaluation window. Deep upland aquifers ($\geq 8$\,m depth) show a sharp negative threshold collapse at $P^*=0.82$, whereas flat shallow valley-floor wells ($<4$\,m depth, slope $\leq 1.5^\circ$) exhibit positive overbank-inundation recharge under unfiltered multi-storm sequences.}
+\label{tab:supp_s3}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{4.1cm} r r r r r r @{}}
+\toprule
+\textbf{Aquifer stratum / international cohort} & \textbf{Protocol} & \textbf{Specification / threshold} & \textbf{Wells} & \textbf{Clust.} & \textbf{Cell $N$} & \textbf{$\beta$ / $\Delta\beta$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$ / $P_{\mathrm{Han}}$} \\
+\midrule
+CONUS USGS (All-Spell $\geq P_{92}$) & Unfiltered & All-spell extreme ($\geq P_{92}$) & 1,817 & 43 & 56,481 & $-2.687$ & $-5.05$ & $0.0005$ \\
+CONUS USGS (All-Spell Wald Ext$-$Mod) & Unfiltered & All-spell Wald ext.\ minus mod. & 1,817 & 43 & 105,446 & $-2.503$ & $-2.69$ & $0.028$ \\
+CONUS Deep Upland $\geq 8$\,m (Drought $\geq P_{92}$) & Unfiltered & Post-drought extreme ($\geq P_{92}$) & 960 & 41 & 7,124 & $-3.147$ & $-3.00$ & $0.0060$ \\
+CONUS Low-Irr. Ref. Upland $\geq 5$\,m, $\mathrm{ire}\leq 5\%$ & Unfiltered & Post-drought extreme ($\geq P_{92}$) & 993 & 41 & 8,026 & $-2.637$ & $-4.59$ & $0.0005$ \\
+CONUS Shallow Riparian $<4$\,m, flat (Drought $\geq P_{92}$) & Unfiltered & Post-drought extreme ($\geq P_{92}$) & 261 & 21 & 2,288 & $-1.762$ & $-4.02$ & $0.0005$ \\
+Deep Upland $\geq 8$\,m (Hansen sup-Wald) & Quiet & Hansen $P^*=0.82$ & -- & 41 & 65,595 & $-3.298$ & $-2.71$ & $0.0090$ \\
+Shallow Riparian $<4$\,m (Hansen sup-Wald) & Quiet & Hansen $P^*=0.82$ & -- & 21 & 19,595 & $-0.443$ & $-0.76$ & $0.941$ \\
+Shallow Riparian $<4$\,m (Overbank jump) & Unfiltered & Hansen $P^*=0.54$ & -- & 21 & 25,574 & $+3.722$ & $+3.08$ & $0.0010$ \\
+Australia BoM Daily Bores ($P_{80}\text{--}P_{92}$) & Quiet & Heavy deluge ($P_{80}\text{--}P_{92}$) & 263 & 46 ($2.5^\circ$) & 4,671 & $-3.652$ & $-2.58$ & $0.011$ \\
+Australia BoM Daily Bores ($P_{80}\text{--}P_{92}$) & Unfiltered & Heavy deluge ($P_{80}\text{--}P_{92}$) & 263 & 46 ($2.5^\circ$) & 5,520 & $-2.949$ & $-2.85$ & $0.0055$ \\
+Great Britain UK EA mAOD ($P_{80}\text{--}P_{92}$) & Quiet & Heavy deluge ($P_{80}\text{--}P_{92}$) & 395 & 7 ($2.5^\circ$) & 8,574 & $-6.936$ & $-2.20$ & $0.256$ \\
+Global 3-Cont. Pooled (Drought $\geq P_{80}$) & Quiet & Post-drought deluge ($\geq P_{80}$) & 2,475 & 66 ($5^\circ$) & 21,131 & $-4.837$ & $-4.12$ & $0.0040$ \\
+Global 3-Cont. Pooled (Drought $\geq P_{80}$) & Unfiltered & Post-drought deluge ($\geq P_{80}$) & 2,475 & 66 ($5^\circ$) & 36,059 & $-3.913$ & $-2.73$ & $0.010$ \\
+Global 3-Cont. Pooled (All-Spell $\geq P_{92}$) & Unfiltered & All-spell extreme ($\geq P_{92}$) & 2,475 & 66 ($5^\circ$) & 76,607 & $-4.968$ & $-3.32$ & $0.0070$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+\clearpage
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Dual-tier sub-daily (1-h, 3-h, 6-h vs 24-h) rainfall burst validation.} Top block reports Spearman rank concordance ($\rho$) against daily $C_{15,\mathrm{1d}}$ across 272 stations paired within $\leq 35$\,km of in-situ 1-h WMO/ASOS/DWD/BoM gauges (3,136 post-drought deluges) and 6,952 global stations in hourly ERA5 (105,565 post-drought deluges). Bottom block reports standardized ($+1$\,SD) and per-unit Unfiltered IRF aquifer head slopes illustrating the physical transition from 1--3\,h Hortonian overland flow in moderate storms ($P_{50}\text{--}P_{80}$) to 6--24\,h synoptic saturation/interflow shunting in extreme deluges ($\geq P_{92}$). Collocation-distance stratification of WMO 1-h gauges ($\leq 10$, $\leq 20$, $\leq 35$\,km) shows modest 1-h burst decorrelation within post-drought deluges ($\rho_{\mathrm{1h}} = 0.216 \rightarrow 0.201$ in rivers; $0.358 \rightarrow 0.323$ in boreholes) with consistently negative 3-h burst attenuation across all radii (rivers $\leq 10$\,km: $\beta=-0.0037$, $t=-1.89$, $P_{\mathrm{wild}}=0.059$; $\leq 20$\,km: $t=-2.14$, $P_{\mathrm{wild}}=0.016$; $\leq 35$\,km: $t=-2.62$, $P_{\mathrm{wild}}=0.007$; boreholes $\leq 35$\,km: $t=-2.16$, $P_{\mathrm{wild}}=0.010$).}
+\label{tab:supp_s4}
+\fontsize{8.0}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X l l r r r r r @{}}
+\toprule
+\textbf{Cohort \& physical regime} & \textbf{Timescale} & \textbf{Metric} & \textbf{Cell $N$} & \textbf{$\beta_{\text{per 1 SD}}$} & \textbf{$\beta_{\text{per unit}}$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+ERA5 1-h Wells (Drought $P_{50}\text{--}P_{80}$) & $C_{\mathrm{1h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 11,048 & $-0.998$ & $-36.415$ & $-5.43$ & $0.0005$ \\
+ERA5 1-h Wells (Drought $P_{50}\text{--}P_{80}$) & $C_{\mathrm{3h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 11,048 & $-0.964$ & $-14.221$ & $-3.95$ & $0.0005$ \\
+ERA5 1-h Wells (Drought $P_{50}\text{--}P_{80}$) & $C_{\mathrm{6h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 11,048 & $-0.801$ & $-7.963$ & $-2.82$ & $0.0025$ \\
+ERA5 1-h Wells (Drought $P_{50}\text{--}P_{80}$) & $C_{\mathrm{24h,roll}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 11,048 & $-0.409$ & $-2.800$ & $-1.44$ & $0.199$ \\
+ERA5 1-h Wells (Drought $P_{50}\text{--}P_{80}$) & $C_{\mathrm{24h,cal}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 11,048 & $-0.375$ & $-2.725$ & $-1.20$ & $0.303$ \\
+ERA5 1-h Wells (Drought $\geq P_{92}$) & $C_{\mathrm{1h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 6,862 & $-0.295$ & $-10.747$ & $-1.29$ & $0.185$ \\
+ERA5 1-h Wells (Drought $\geq P_{92}$) & $C_{\mathrm{3h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 6,862 & $-0.361$ & $-5.318$ & $-1.82$ & $0.055$ \\
+ERA5 1-h Wells (Drought $\geq P_{92}$) & $C_{\mathrm{6h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 6,862 & $-0.415$ & $-4.133$ & $-2.25$ & $0.023$ \\
+ERA5 1-h Wells (Drought $\geq P_{92}$) & $C_{\mathrm{24h,roll}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 6,862 & $-0.455$ & $-3.112$ & $-3.08$ & $0.016$ \\
+ERA5 1-h Wells (Drought $\geq P_{92}$) & $C_{\mathrm{24h,cal}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 6,862 & $-0.478$ & $-3.477$ & $-2.83$ & $0.0025$ \\
+WMO 1-h Gauge Wells (Drought $\geq P_{80}$) & $C_{\mathrm{1h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 1,322 & $-0.472$ & $-3.854$ & $-1.23$ & $0.216$ \\
+WMO 1-h Gauge Wells (Drought $\geq P_{80}$) & $C_{\mathrm{3h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 1,322 & $-0.593$ & $-3.988$ & $-1.79$ & $0.079$ \\
+WMO 1-h Gauge Wells (Drought $\geq P_{80}$) & $C_{\mathrm{6h}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 1,322 & $-0.440$ & $-2.779$ & $-1.59$ & $0.100$ \\
+WMO 1-h Gauge Wells (Drought $\geq P_{80}$) & $C_{\mathrm{24h,roll}}$ & Head eff. ($y_{\Delta h,25\text{--}34}$) & 1,322 & $-0.368$ & $-2.134$ & $-1.49$ & $0.168$ \\
+ERA5 1-h Rivers LH Baseflow ($\geq P_{92}$) & $C_{\mathrm{1h}}$ & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & 17,607 & $-0.006$ & $-0.238$ & $-2.59$ & $0.0065$ \\
+ERA5 1-h Rivers LH Baseflow ($\geq P_{92}$) & $C_{\mathrm{6h}}$ & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & 17,607 & $-0.006$ & $-0.063$ & $-2.65$ & $0.0035$ \\
+ERA5 1-h Rivers LH Baseflow ($\geq P_{92}$) & $C_{\mathrm{24h,cal}}$ & LH baseflow ($y_{\mathrm{qb,lh},25\text{--}34}$) & 17,607 & $-0.006$ & $-0.048$ & $-3.24$ & $0.0005$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+
+\begin{landscape}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.9cm} l l r r r r r @{}}
+\caption{\textbf{Native $\sim 300$-km three-center GRACE/GRACE-FO (CSR RL06.3, JPL RL06.3 CRI, NASA GSFC RL06v2.0) TWSA and residual groundwater storage ($\mathrm{GWSA}_{\mathrm{res}}$) closure with error propagation.} Residual groundwater storage estimates subtract strictly physical soil-moisture (SMSA), snow-water equivalent (SWEA), and surface channel (SWSA) anomalies ($\mathrm{GWSA}_{\mathrm{res}} = \mathrm{TWSA}-\mathrm{SMSA}-\mathrm{SWEA}-\mathrm{SWSA}$). Macro-basin unit funnel: 196 geometric ($\geq 100{,}000\,\mathrm{km}^2$) $\rightarrow 194$ non-singleton FE (CPC 2002--2024) $\rightarrow 192$ non-singleton FE (ERA5 4-layer 2002--2022). Bottom rows report analytical error-propagated inverse-variance weighted (IVW weights $P_{u,m}^2 / [\sigma_{\mathrm{TWSA},u}^2+\sigma_{\mathrm{SMSA},u}^2]$; macro medians $\sigma_{\mathrm{TWSA}}=12.5$\,mm, $\sigma_{\mathrm{SMSA}}=19.4$\,mm) estimates across 194/192 macro-basins and 1,454 non-overlapping $3^\circ\times 3^\circ$ grid blocks.}\label{tab:supp_s5}\\
+\toprule
+\textbf{Spatial footprint panel} & \textbf{Storage product} & \textbf{Lag} & \textbf{Index} & \textbf{Units} & \textbf{Deluge mo.} & \textbf{$\beta$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+\endfirsthead
+\caption*{\textbf{Supplementary Table 5 (continued).}}\\
+\toprule
+\textbf{Spatial footprint panel} & \textbf{Storage product} & \textbf{Lag} & \textbf{Index} & \textbf{Units} & \textbf{Deluge mo.} & \textbf{$\beta$} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & TWSA (CSR RL06.3) & 1 mo. & $C_{\mathrm{mo}}$ & 194 & 1,170 & $-0.8344$ & $-2.93$ & $0.0045$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & TWSA (JPL RL06.3 CRI) & 1 mo. & $C_{\mathrm{mo}}$ & 194 & 1,155 & $-0.7488$ & $-2.63$ & $0.0075$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & TWSA (GSFC RL06v2.0) & 1 mo. & $C_{\mathrm{mo}}$ & 194 & 1,203 & $-0.9264$ & $-2.87$ & $0.0040$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & TWSA (3-center ensemble) & 1 mo. & $C_{\mathrm{mo}}$ & 194 & 1,206 & $-0.8390$ & $-3.06$ & $0.0035$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & TWSA (3-center ensemble) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ (lumped) & 194 & 1,083 & $-0.5938$ & $-3.08$ & $0.0015$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & $\mathrm{GWSA}_{\mathrm{res}}$ (ERA5 4L, 3-Ctr) & 1 mo. & $C_{\mathrm{mo}}$ & 192 & 1,068 & $-0.5036$ & $-2.16$ & $0.028$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 194 & 1,206 & $-0.9735$ & $-3.75$ & $0.0005$ \\
+G1 Macro-Basins ($\geq 100\mathrm{k}\,\mathrm{km}^2$) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 194 & 1,083 & $-0.8318$ & $-3.15$ & $0.0020$ \\
+Macro-Basins ($\geq 65\mathrm{k}\,\mathrm{km}^2$) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 213 & 1,205 & $-0.8063$ & $-2.90$ & $0.0040$ \\
+Macro-Basins ($\geq 150\mathrm{k}\,\mathrm{km}^2$) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 164 & 913 & $-0.4924$ & $-1.57$ & $0.102$ \\
+G1 Macro ($\geq 100\mathrm{k}\,\mathrm{km}^2$, $10^\circ$ cl.) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 194 & 1,083 & $-0.8318$ & $-3.24$ & $0.0020$ \\
+G2 Non-overlapping $3^\circ\times 3^\circ$ Blocks & TWSA (CSR RL06.3) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,453 & 8,579 & $-0.2979$ & $-1.92$ & $0.049$ \\
+G2 Non-overlapping $3^\circ\times 3^\circ$ Blocks & TWSA (JPL RL06.3 CRI) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,453 & 8,481 & $-0.4566$ & $-3.04$ & $0.0015$ \\
+G2 Non-overlapping $3^\circ\times 3^\circ$ Blocks & TWSA (GSFC RL06v2.0) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,782 & $-0.3795$ & $-2.35$ & $0.016$ \\
+G2 Non-overlapping $3^\circ\times 3^\circ$ Blocks & TWSA (3-center ensemble) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,809 & $-0.3725$ & $-2.54$ & $0.010$ \\
+G2 Non-overlapping $3^\circ\times 3^\circ$ Blocks & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,809 & $-1.0852$ & $-9.41$ & $0.0005$ \\
+G2 $3^\circ\times 3^\circ$ Blocks ($10^\circ$ cl.) & TWSA (3-center ensemble) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,809 & $-0.3725$ & $-2.02$ & $0.043$ \\
+G2 $3^\circ\times 3^\circ$ Blocks ($10^\circ$ cl.) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, 3-Ctr) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,809 & $-1.0852$ & $-7.50$ & $0.0005$ \\
+\midrule
+G1 Macro-Basins (IVW Error-Prop.) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, IVW) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 194 & 1,083 & $-0.5767$ & $-3.01$ & $0.0040$ \\
+G1 Macro-Basins (IVW Error-Prop.) & $\mathrm{GWSA}_{\mathrm{res}}$ (Multi-LSM, IVW) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 192 & 951 & $-0.2094$ & $-1.25$ & $0.2044$ \\
+G2 Non-overlap $3^\circ\times 3^\circ$ (IVW) & $\mathrm{GWSA}_{\mathrm{res}}$ (CPC, IVW) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,454 & 8,809 & $-0.7892$ & $-8.42$ & $0.0005$ \\
+G2 Non-overlap $3^\circ\times 3^\circ$ (IVW) & $\mathrm{GWSA}_{\mathrm{res}}$ (Multi-LSM, IVW) & 1--2 mo. & $\mathrm{Gini}_{\mathrm{mo}}$ & 1,443 & 7,717 & $-0.4679$ & $-5.92$ & $0.0005$ \\
+\end{longtable}
+\end{landscape}
+\clearpage
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Irrigation-deconfounded US Drought Monitor (USDM) operational drought-relief evaluation (2000--2024).} Top block stratifies 15,562 depleted-aquifer ($h_{t-1}<P_{25}$) county-level USDM relief well-months across low-irrigation reference boreholes ($\mathrm{ire}\leq 5\%$, mean $\mathrm{ire}=1.34\%$; plus strict $\mathrm{ire}=0\%$ zero-irrigation audit, $n=504$ wells) versus irrigated aquifers ($\mathrm{ire}>5\%$). Bottom block reports two-way Well $+$ Calendar-Month fixed-effects linear probability slopes controlling for monthly precipitation $P_{\mathrm{mo}}$ and $\ln P_{\mathrm{mo}}$.}
+\label{tab:supp_s6}
+\fontsize{8.0}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm} r r r r r @{}}
+\toprule
+\textbf{Irrigation stratum} & \textbf{Rainfall regime / FE} & \textbf{Well-mo.} & \textbf{Wells} & \textbf{Still $<P_{25}$ (\%)} & \textbf{$\Delta h\leq 0$ (\%)} & \textbf{Either (\%)} \\
+\midrule
+All depleted USDM relief & Soaking ($C_{\mathrm{mo}}<0.25$) & 4,222 & 1,445 & 63.81 & 38.54 & 71.60 \\
+All depleted USDM relief & Intermediate ($0.25\text{--}0.40$) & 7,292 & 1,654 & 67.96 & 36.34 & 74.29 \\
+All depleted USDM relief & Whiplash ($C_{\mathrm{mo}}\geq 0.40$) & 4,048 & 1,374 & 71.84 & 36.02 & 76.73 \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Soaking ($C_{\mathrm{mo}}<0.25$) & 3,421 & 1,200 & 63.90 & 39.26 & 71.70 \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Intermediate ($0.25\text{--}0.40$) & 5,789 & 1,385 & 67.61 & 36.14 & 73.93 \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Whiplash ($C_{\mathrm{mo}}\geq 0.40$) & 3,175 & 1,135 & 71.15 & 37.83 & 76.00 \\
+Irrigated aquifers ($\mathrm{ire}>5\%$) & Soaking ($C_{\mathrm{mo}}<0.25$) & 801 & 245 & 63.42 & 35.46 & 71.16 \\
+Irrigated aquifers ($\mathrm{ire}>5\%$) & Intermediate ($0.25\text{--}0.40$) & 1,503 & 269 & 69.33 & 37.13 & 75.65 \\
+Irrigated aquifers ($\mathrm{ire}>5\%$) & Whiplash ($C_{\mathrm{mo}}\geq 0.40$) & 873 & 239 & 74.34 & 29.44 & 79.38 \\
+\midrule
+\textbf{Two-way FE regression stratum} & \textbf{Outcome} & \textbf{FE $N$} & \textbf{Clust.} & \textbf{$\beta$ / unit $C$} & \textbf{$\Delta$pp (+0.25)} & \textbf{$t$ ($P$)} \\
+\midrule
+All depleted USDM relief & Persistent drought ($<P_{25}$) & 15,506 & 42 & $+0.0796$ & $+1.99$ & $+1.35$ ($0.183$) \\
+All depleted USDM relief & Unrecovered (either) & 15,506 & 42 & $+0.1215$ & $+3.04$ & $+2.08$ ($0.044$) \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Persistent drought ($<P_{25}$) & 12,337 & 42 & $+0.0800$ & $+2.00$ & $+1.47$ ($0.151$) \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Unrecovered (either) & 12,337 & 42 & $+0.1183$ & $+2.96$ & $+2.09$ ($0.043$) \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Daily $\geq P_{90}$: still $<P_{25}$ & 1,723 & 36 & $+0.2631$ & $+6.58$ & $+3.53$ ($0.0012$) \\
+Low-irr. ref. ($\mathrm{ire}\leq 5\%$) & Daily $\geq P_{90}$: $\Delta h\leq 0$ & 1,723 & 36 & $+0.3044$ & $+7.61$ & $+2.66$ ($0.012$) \\
+Strict zero-irr. ($\mathrm{ire}=0\%$) & Unrecovered (504 wells) & 3,310 & 37 & $+0.2067$ & $+5.17$ & $+1.92$ ($P_{\mathrm{wild}}=0.092$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+
+\begin{landscape}
+\begin{table}[t]
+\centering
+\caption{\textbf{Multi-dataset 1979--2024 sub-spell concentration trends (NOAA CPC, ECMWF ERA5, continuously gauged DWD GPCC, and long-record rivers), internal climate-mode (ENSO $+$ PDO $+$ IOD) deconfounding, and non-tautological unconstrained physical warming decomposition.} Top block reports decadal $C_{15,\mathrm{1d}}$ trends ($\times 10^{-3}\,\mathrm{dec}^{-1}$) before and after simultaneously controlling for 3-month Ni\~no 3.4, PDO, and IOD indices. Bottom block reports unconstrained sensitivities to annual background warming ($\partial/\partial T_{\mathrm{bg}}$) without conditioning on $\ln P_{15}$.}
+\label{tab:supp_s7}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X l r r r r r r @{}}
+\toprule
+\textbf{Dataset / domain (ENSO+PDO+IOD deconfounding)} & \textbf{Metric} & \textbf{Events $N$} & \textbf{Raw $\beta$} & \textbf{Ctrl. $\beta$} & \textbf{Retained} & \textbf{$t_{\mathrm{ctrl}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+NOAA CPC global (4,241 basins) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 20,813 & $+5.02$ & $+4.34$ & 86.5\% & $+2.20$ & $0.014$ \\
+ECMWF ERA5 global (4,241 basins) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 134,658 & $+1.94$ & $+2.02$ & 104.3\% & $+4.56$ & $0.0005$ \\
+DWD GPCC continuously gauged (1,636) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 56,516 & $+1.95$ & $+3.31$ & 169.5\% & $+4.11$ & $0.0005$ \\
+DWD GPCC global (gauge-controlled) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 121,077 & $-2.76$ & $-1.37$ & 49.6\% & $-1.86$ & $0.045$ \\
+Observed long-record river gauges & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 133,069 & $+3.91$ & $+3.61$ & 92.5\% & $+3.15$ & $0.0050$ \\
+NOAA CPC tropics ($30^\circ\mathrm{S}\text{--}30^\circ\mathrm{N}$) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 7,334 & $+8.82$ & $+12.22$ & 138.5\% & $+3.14$ & $0.0005$ \\
+NOAA CPC South America (ENSO) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 2,381 & $+17.65$ & $+12.52$ & 70.9\% & $+2.15$ & $0.023$ \\
+NOAA CPC Australia (ENSO/IOD) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 3,200 & $+6.43$ & $+6.94$ & 107.9\% & $+1.30$ & $0.152$ \\
+NOAA CPC Africa (ENSO/IOD) & Decadal $C_{15,\mathrm{1d}}$ ($\times 10^{-3}$) & 3,005 & $+9.15$ & $+12.15$ & 132.8\% & $+1.84$ & $0.039$ \\
+\midrule
+\textbf{Unconstrained warming decomposition (Dataset / Regime)} & \textbf{Physical response} & \textbf{Events $N$} & \textbf{Units} & \textbf{$\beta_{\partial/\partial T}$} & \textbf{SE} & \textbf{$t_{\mathrm{CR1}}$} & \textbf{$P_{\mathrm{wild}}$} \\
+\midrule
+NOAA CPC (Global) & Peak-day $\partial\ln P_{\max\mathrm{1d}}/\partial T$ & 20,715 & \%/$^\circ$C & $+1.356$ & 0.677 & $+2.00$ & $0.014$ \\
+NOAA CPC (Global) & Remainder $\partial\ln P_{\mathrm{rest}}/\partial T$ & 20,715 & \%/$^\circ$C & $-1.270$ & 0.838 & $-1.52$ & $0.072$ \\
+NOAA CPC (Global) & Total spell $\partial\ln P_{15}/\partial T$ & 20,715 & \%/$^\circ$C & $+0.044$ & 0.516 & $+0.09$ & $0.909$ \\
+NOAA CPC (Global) & Active wet days $\partial N_{\mathrm{wet}}/\partial T$ & 20,715 & d/$^\circ$C & $-0.074$ & 0.038 & $-1.93$ & $0.019$ \\
+NOAA CPC (Global) & Net sharpening $\partial\ln C_{15,\mathrm{1d}}/\partial T$ & 20,715 & \%/$^\circ$C & $+1.311$ & 0.575 & $+2.28$ & $0.0075$ \\
+NOAA CPC (Drylands) & Net sharpening $\partial\ln C_{15,\mathrm{1d}}/\partial T$ & 10,275 & \%/$^\circ$C & $+2.528$ & 0.966 & $+2.62$ & $0.0025$ \\
+ECMWF ERA5 (Drylands) & Net sharpening $\partial\ln C_{15,\mathrm{1d}}/\partial T$ & 32,842 & \%/$^\circ$C & $+0.951$ & 0.481 & $+1.98$ & $0.039$ \\
+GPCC Stable (Drylands) & Net sharpening $\partial\ln C_{15,\mathrm{1d}}/\partial T$ & 11,980 & \%/$^\circ$C & $+1.681$ & 0.719 & $+2.34$ & $0.019$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+\clearpage
+
+\begin{landscape}
+\begin{table}[t]
+\centering
+\caption{\textbf{Lmon-free direct daily CMIP6 \texttt{day/mrro} (11 ESMs), open-HTTP ESGF native daily \texttt{Eday/mrros} (3 ESMs), and physical process-bias attribution matrix.} Zero monthly \texttt{Lmon} ratios are used. All CMIP6 daily runoff series are processed identically to observed Caravan/CAMELS-AUS rivers under the universal $[t+25,t+34]$ Unfiltered IRF timeline. Bottom rows confirm that native daily surface-minus-total separation (\texttt{mrro}$-$\texttt{mrros}) reproduces 0/3 significant negative Stage-III phase reversals despite strong surface runoff peak amplification ($t=+7.1$ to $+10.5$). Auditing strictly unclamped \texttt{mrro}$-$\texttt{mrros} against $\max(0,\texttt{mrro}-\texttt{mrros})$ confirms that \texttt{mrros}$>$\texttt{mrro} occurs on only $0.00\%$ (MPI-ESM1-2-LR, MPI-ESM-1-2-HAM) to $2.79\%$ (NorESM2-LM) of active spell-days, shifting delayed $[t+25,t+34]$ slopes by $\leq 4\times 10^{-5}$ and cumulative $[t,t+24]$ slopes by $\leq 4\times 10^{-4}$ (0/6 unclamped metrics exhibit a significant negative phase flip).}
+\label{tab:supp_s8}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} r >{\raggedright\arraybackslash}X r r r r r r @{}}
+\toprule
+\textbf{Source / CMIP6 ESM} & \textbf{Grid (km)} & \textbf{Land-surface scheme (layers, depth)} & \textbf{$P_{\max\mathrm{1d}}$} & \textbf{$N_{\mathrm{wet}}$} & \textbf{$C_{15,\mathrm{1d}}$} & \textbf{\texttt{prc/pr}} & \textbf{LH $t_{\mathrm{Wald}}$} & \textbf{Low $t_{\mathrm{Wald}}$} \\
+\midrule
+Obs. Rivers (5,199) & 15 & Real catchments (5,199 basins) & 32.5 & 7.2* & 0.311 & --- & $-3.67$ & $-2.09$ \\
+Obs. NOAA CPC ($0.5^\circ$) & 55 & Observed meteorological reference & 25.5 & --- & 0.338 & --- & --- & --- \\
+CanESM5 & 283 & CLASS 3.6 (3L, 4.1\,m) & 27.6 & 10.54 & 0.282 & 16.3\% & $+1.37$ & $+2.12$ \\
+GFDL-CM4 & 225 & LM4.0 (20L, 10.0\,m) & 26.8 & 10.59 & 0.277 & 17.2\% & $-0.17$ & $-0.20$ \\
+IPSL-CM6A-LR & 179 & ORCHIDEE v2.0 (11L, 2.0\,m) & 27.7 & 10.77 & 0.268 & 29.1\% & $-1.73$ & $-1.28$ \\
+KACE-1-0-G & 154 & JULES-GL7.0 (4L, 3.0\,m) & 32.5 & 10.13 & 0.289 & 61.9\% & $-3.37$ & $-1.12$ \\
+MRI-ESM2-0 & 113 & HAL 1.0 (14L, 10.0\,m) & 28.2 & 10.40 & 0.276 & 40.5\% & $-0.90$ & $-1.07$ \\
+UKESM1-0-LL & 154 & JULES-ES-1.0 (4L, 3.0\,m) & 31.9 & 9.96 & 0.293 & 60.7\% & $-3.94$ & $-3.07$ \\
+CNRM-ESM2-1 & 142 & ISBA-CTRIP (14L, 12.0\,m) & 29.2 & 10.23 & 0.276 & 27.4\% & $-1.26$ & $+0.51$ \\
+INM-CM5-0 & 174 & INM-LND1 (23L, 10.0\,m) & 25.7 & 11.02 & 0.270 & 28.5\% & $-1.56$ & $+0.55$ \\
+MPI-ESM1-2-LR & 189 & JSBACH 3.2 (5L, 9.8\,m) & 23.3 & 10.76 & 0.252 & 36.8\% & $-0.90$ & $-0.83$ \\
+MPI-ESM-1-2-HAM & 189 & JSBACH 3.2 (5L, 9.8\,m) & 22.4 & 10.72 & 0.244 & 38.0\% & $-1.75$ & $-0.88$ \\
+NorESM2-LM & 218 & CLM5.0 (20L, 8.5\,m) & 23.1 & 10.46 & 0.256 & 36.2\% & $+0.09$ & $-0.25$ \\
+FGOALS-g3 & 214 & CLM4.5-CAS (15L, 3.8\,m) & 22.6 & 10.52 & 0.275 & --- & --- & --- \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Native ESGF daily \texttt{Eday/mrros} verification (Unfiltered IRF, Gauged Host Level-05 Watersheds):}} \\
+MPI-ESM1-2-LR (native) & --- & \texttt{mrro$-$mrros} vs surface peak & \multicolumn{2}{r}{Events: 56,437} & \multicolumn{2}{r}{Surf. peak $t=+7.36$} & $-1.60$ & $0.106$ \\
+MPI-ESM-1-2-HAM (native) & --- & \texttt{mrro$-$mrros} vs surface peak & \multicolumn{2}{r}{Events: 56,012} & \multicolumn{2}{r}{Surf. peak $t=+7.09$} & $+0.10$ & $0.926$ \\
+NorESM2-LM (native) & --- & \texttt{mrro$-$mrros} vs surface peak & \multicolumn{2}{r}{Events: 23,221} & \multicolumn{2}{r}{Surf. peak $t=+10.49$} & $+0.34$ & $0.749$ \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}\scriptsize *Observed active wet-day count ($N_{\mathrm{wet}}\approx 7.2$\,d) reflects the mean wet-day count across observed post-drought river deluges. Em-dashes (---) on precipitation-only benchmark rows (\textit{Obs. NOAA CPC ($0.5^\circ$)} and \textit{FGOALS-g3}) denote unavailable daily total runoff (\texttt{day/mrro}) or daily convective precipitation (\texttt{day/prc}) outputs; runoff Wald $t$-statistics are not computed for precipitation-only rows. Native ESGF rows report subsurface Wald $t_{\mathrm{CR1}}$ (LH column) and two-sided $P_{\mathrm{wild}}$ (Low column).\end{flushleft}
+\end{table}
+\end{landscape}
+\clearpage
+
+\begin{landscape}
+\fontsize{7.8}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.9cm} l l r r r r r @{}}
+\caption{\textbf{Cap-free constrained hydrological projections across global warming levels ($+1.5^\circ\mathrm{C}$, $+2.0^\circ\mathrm{C}$, $+3.0^\circ\mathrm{C}$) and late-century SSPs, 16,384-evaluation Saltelli--Jansen Sobol global variance decomposition, and dynamic ISIMIP3b 3-way population exposure decomposition.} Zero arbitrary 85\% caps and zero per-capita domestic-supply conversions are applied.}\label{tab:supp_s9}\\
+\toprule
+\textbf{Empirical constraint tier} & \textbf{Climate state} & \textbf{Protocol} & \textbf{Rel. overest. (\%)} & \textbf{Hist. bias (mm/yr)} & \textbf{Warm. atten. (mm/yr)} & \textbf{Warm. shift (\%)} & \textbf{10--90\% range} \\
+\midrule
+\endfirsthead
+\caption*{\textbf{Supplementary Table 9 (continued).}}\\
+\toprule
+\endhead
+\bottomrule
+\endfoot
+River baseflow (5,199, no $S_y$) & Historical (1985--2014) & Unfiltered & 3.7\% & 2.561 & $+0.000$ & $+0.0\%$ & [0.0, 8.7]\% \\
+River baseflow (5,199, no $S_y$) & GWL $+1.5^\circ\mathrm{C}$ & Unfiltered & 3.8\% & 2.561 & $+0.125$ & $+4.3\%$ & [0.0, 8.9]\% \\
+River baseflow (5,199, no $S_y$) & GWL $+2.0^\circ\mathrm{C}$ & Unfiltered & 3.8\% & 2.561 & $+0.203$ & $+7.4\%$ & [0.0, 9.1]\% \\
+River baseflow (5,199, no $S_y$) & GWL $+3.0^\circ\mathrm{C}$ & Unfiltered & 3.9\% & 2.561 & $+0.387$ & $+13.7\%$ & [0.0, 9.4]\% \\
+River baseflow (5,199, no $S_y$) & SSP2-4.5 (2071--2100) & Unfiltered & 3.9\% & 2.561 & $+0.286$ & $+11.7\%$ & [0.0, 9.5]\% \\
+River baseflow (5,199, no $S_y$) & SSP5-8.5 (2071--2100) & Unfiltered & 4.0\% & 2.561 & $+0.503$ & $+17.6\%$ & [0.0, 9.6]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & Historical (1985--2014) & Unfiltered & 6.5\% & 5.013 & $+0.000$ & $+0.0\%$ & [1.3, 11.9]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & GWL $+1.5^\circ\mathrm{C}$ & Unfiltered & 6.6\% & 5.013 & $+0.197$ & $+3.6\%$ & [1.3, 12.2]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & GWL $+2.0^\circ\mathrm{C}$ & Unfiltered & 6.7\% & 5.013 & $+0.320$ & $+5.9\%$ & [1.4, 12.4]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & GWL $+3.0^\circ\mathrm{C}$ & Unfiltered & 6.8\% & 5.013 & $+0.594$ & $+11.4\%$ & [1.4, 13.2]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & SSP2-4.5 (2071--2100) & Unfiltered & 6.8\% & 5.013 & $+0.446$ & $+12.9\%$ & [1.4, 13.3]\% \\
+Aquifer boreholes (hetero.\ $S_{y,b}$) & SSP5-8.5 (2071--2100) & Unfiltered & 7.0\% & 5.013 & $+0.837$ & $+19.8\%$ & [1.5, 13.0]\% \\
+GRACE 300-km 3-center (no $S_y$) & Historical (1985--2014) & Unfiltered & 9.0\% & 6.239 & $+0.000$ & $+0.0\%$ & [3.9, 14.6]\% \\
+GRACE 300-km 3-center (no $S_y$) & GWL $+1.5^\circ\mathrm{C}$ & Unfiltered & 9.2\% & 6.239 & $+0.287$ & $+4.9\%$ & [3.9, 15.1]\% \\
+GRACE 300-km 3-center (no $S_y$) & GWL $+2.0^\circ\mathrm{C}$ & Unfiltered & 9.4\% & 6.239 & $+0.474$ & $+8.7\%$ & [4.0, 15.7]\% \\
+GRACE 300-km 3-center (no $S_y$) & GWL $+3.0^\circ\mathrm{C}$ & Unfiltered & 9.7\% & 6.239 & $+0.884$ & $+15.8\%$ & [4.1, 16.7]\% \\
+GRACE 300-km 3-center (no $S_y$) & SSP2-4.5 (2071--2100) & Unfiltered & 9.7\% & 6.239 & $+0.733$ & $+17.7\%$ & [4.2, 16.8]\% \\
+GRACE 300-km 3-center (no $S_y$) & SSP5-8.5 (2071--2100) & Unfiltered & 10.0\% & 6.239 & $+1.204$ & $+29.7\%$ & [4.5, 16.2]\% \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Saltelli--Jansen Sobol global variance decomposition (16,384 evaluations, SSP5-8.5 Metric 2 warming attenuation; zero repeated MC cells):}} \\
+\textbf{Uncertain factor} & \textbf{Cond. 5--95\% (mm/yr)} & \textbf{$\Delta Y_i$ (mm/yr)} & \textbf{$\Delta Y_i$ (\% med.)} & \textbf{$S_i$} & \textbf{$S_{Ti}$} & \textbf{$S_{Ti}-S_i$} & \textbf{Physical role} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Aquifer tier ($S_{y,b}$; overall 10,000-MC median $= 0.623\,\mathrm{mm\,yr}^{-1}$, 5th--95th interval $= [0.009,\,2.590]\,\mathrm{mm\,yr}^{-1}$):}} \\
+Specific yield ($S_{y,b}$) & $[0.419,\,1.241]$ & $0.822$ & $132\%$ & $0.137$ & $0.158$ & $0.021$ & Tertiary aquifer factor \\
+Ref. soaking conc. ($C_0$) & $[0.550,\,1.131]$ & $0.581$ & $93\%$ & $0.069$ & $0.102$ & $0.034$ & Minor sensitivity \\
+Crossover threshold ($P^*$) & $[0.791,\,0.897]$ & $0.106$ & $17\%$ & $0.007$ & $0.007$ & $0.000$ & Negligible sensitivity \\
+Empirical slope (Quiet vs Unf.) & $[0.415,\,1.374]$ & $0.960$ & $154\%$ & $0.167$ & $0.377$ & $0.211$ & Secondary empirical driver \\
+Response bounding (uncap/non-neg) & $[0.834,\,0.836]$ & $0.002$ & $0\%$ & $0.000$ & $0.000$ & $0.000$ & Zero sensitivity \\
+CMIP6 ESM model structure & $[0.428,\,1.898]$ & $1.470$ & $236\%$ & $0.420$ & $0.630$ & $0.211$ & Dominant structural driver \\
+\multicolumn{8}{@{}l}{\textit{River baseflow tier (no $S_y$; overall 10,000-MC median $= 0.441\,\mathrm{mm\,yr}^{-1}$, 5th--95th interval $= [0.000,\,1.893]\,\mathrm{mm\,yr}^{-1}$):}} \\
+Specific yield ($S_{y,b}$) & $[0.563,\,0.563]$ & $0.000$ & $0\%$ & $0.000$ & $0.000$ & $0.000$ & Inactive (no $S_y$) \\
+Ref. soaking conc. ($C_0$) & $[0.366,\,0.769]$ & $0.403$ & $91\%$ & $0.076$ & $0.097$ & $0.021$ & Minor sensitivity \\
+Crossover threshold ($P^*$) & $[0.534,\,0.602]$ & $0.068$ & $16\%$ & $0.006$ & $0.006$ & $0.000$ & Negligible sensitivity \\
+Empirical slope (Quiet vs Unf.) & $[0.330,\,0.905]$ & $0.575$ & $130\%$ & $0.128$ & $0.342$ & $0.214$ & Secondary empirical driver \\
+Response bounding (uncap/non-neg) & $[0.562,\,0.563]$ & $0.000$ & $0\%$ & $0.000$ & $0.000$ & $0.000$ & Zero sensitivity \\
+CMIP6 ESM model structure & $[0.134,\,1.487]$ & $1.353$ & $307\%$ & $0.571$ & $0.820$ & $0.249$ & Dominant structural driver \\
+\multicolumn{8}{@{}l}{\scriptsize\textit{Note: One-dimensional conditional 5th--95th swings ($\Delta Y_i$) vary factor $i$ across its uncertainty distribution while holding all other inputs at Unfiltered central reference values.}} \\
+\pagebreak
+\multicolumn{8}{@{}l}{\textbf{Dynamic ISIMIP3b gridded population exposure 3-way decomposition (4,241 active watersheds, zero nested double-counting):}} \\
+\textbf{Scenario \& metric} & \textbf{Region} & \textbf{2010 base} & \textbf{Static future} & \textbf{Dynamic future} & \textbf{Pure climate} & \textbf{Pure pop.} & \textbf{Interaction} \\
+\midrule
+SSP2-4.5: High-conc. deluge (M/yr) & Global & 1596.5 & 2066.7 & 2402.6 & 58.3\% & 27.5\% & 14.2\% \\
+SSP2-4.5: Emerged hotspot $z\geq 1$ (M) & Global & 0.0 & 4644.4 & 6516.5 & 71.3\% & 0.0\% & 28.7\% \\
+SSP2-4.5: Severe hotspot $z\geq 2$ (M) & Global & 0.0 & 1285.7 & 2233.6 & 57.6\% & 0.0\% & 42.4\% \\
+SSP5-8.5: High-conc. deluge (M/yr) & Global & 1596.5 & 2290.4 & 2382.4 & 88.3\% & 4.6\% & 7.1\% \\
+SSP5-8.5: Emerged hotspot $z\geq 1$ (M) & Global & 0.0 & 5798.4 & 6498.4 & 89.2\% & 0.0\% & 10.8\% \\
+SSP5-8.5: Severe hotspot $z\geq 2$ (M) & Global & 0.0 & 4101.1 & 4586.1 & 89.4\% & 0.0\% & 10.6\% \\
+\end{longtable}
+\end{landscape}
+\clearpage

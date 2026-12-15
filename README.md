@@ -1,49 +1,34 @@
-# Hydroclimate Whiplash Flips Drought-Ending Deluges from Groundwater Recovery to Flash Floods
+# Concentrated drought-ending rainfall amplifies flood peaks and weakens subsurface water recovery
 
-**Author**: Hongye Cao<sup>1,2,*</sup>  
-1. College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.  
-2. School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.  
-*Corresponding author(s): `caohy@chd.edu.cn`
-
-- **Code Release Archive**: `https://doi.org/10.5281/zenodo.25178941` (`whiplash_recharge_paradox_code_v1.0.0.zip`)
-- **Derived Ledgers & Source Data Archive**: `https://doi.org/10.5281/zenodo.25178993` (`whiplash_recharge_paradox_derived_ledgers_and_sourcedata_v1.0.0.zip`)
-- **GitHub Repository**: `https://github.com/HongyeCao/whiplash-recharge-paradox`
+**Author:** Hongye Cao<sup>1,2,*</sup>  
+<sup>1</sup>College of Geography and Environment, Xianyang Normal University, Xianyang, Shaanxi, China.  
+<sup>2</sup>School of Geological Engineering and Geomatics, Chang'an University, Xi'an, Shaanxi, China.  
+<sup>*</sup>Corresponding author: `caohy@chd.edu.cn`
 
 ---
 
-## 1. Scientific Scope & Architecture
+## Overview & Archival DOIs (Release `v2.1.0`)
 
-This archive provides the complete analytical, econometric, spatial block-bootstrap, six-continent projection, triple-constraint CMIP6 Global Warming Level (GWL) scaling, visualization, and LaTeX manuscript generation codebase (`src/01_*.py` through `src/28_*.py`), together with `Source_Data.xlsx` (16 worksheets, 0 missing values) and all locked derived statistical ledgers supporting the manuscript:
+This repository contains the **active, end-to-end reproducible Python and LaTeX pipeline** accompanying the manuscript *"Concentrated drought-ending rainfall amplifies flood peaks and weakens subsurface water recovery"* (submitted to *Nature Climate Change*).
 
-> Cao, H. *Hydroclimate whiplash flips drought-ending deluges from groundwater recovery to flash floods*.
-
-All mechanisms and analyses are strictly physical, hydrogeological, soil-hydraulic (infiltration-excess overland quickflow versus vadose-zone matrix percolation and karst/macropore bypass), gravimetric (CSR RL06.3 and JPL RL06.3 CRI GRACE/GRACE-FO mascons), and reservoir-engineering-based (flood-control rule curves across 241 daily-operated ResOpsUS dams).
-
----
-
-## 2. Public Data Sources
-
-Raw daily/monthly public archives ingested by the pipeline (not redistributed in these lightweight bundles):
-1. **NOAA CPC Global Unified 0.5-deg Daily Gauge Precipitation & GHCN_CAMS 2-m Air Temperature** (1979–2024): `https://downloads.psl.noaa.gov/Datasets/`
-2. **Caravan Global Daily Catchment Hydrology** (4,638 basins): `https://doi.org/10.5281/zenodo.14673536`
-3. **CAMELS-AUS v2 Australian Daily Catchments** (561 gauges): `https://doi.org/10.5281/zenodo.14289037`
-4. **USGS NWIS Continuous Daily Groundwater Boreholes** (parameter `72019`, 1,817 active wells): `https://waterdata.usgs.gov/nwis`
-5. **ResOpsUS Daily Reservoir Operations** (241 dams): `https://doi.org/10.5281/zenodo.5893641`
-6. **US Drought Monitor (USDM) Operational County Records** (2000–2024): `https://droughtmonitor.unl.edu`
-7. **HydroSHEDS / BasinATLAS v10 Watershed Polygons & Physical Hydrogeological Attributes** (4,241 active global Level-05 watersheds): `https://www.hydrosheds.org/hydroatlas`
-8. **CSR RL06.3 & JPL RL06.3 CRI Monthly GRACE/GRACE-FO Mascons** (2002–2024): `https://www2.csr.utexas.edu/grace` and `https://grace.jpl.nasa.gov`
-9. **Pangeo-CMIP6 Daily Precipitation & Runoff Zarr Stores** (10 quality-controlled ESMs across `historical`, `ssp245`, `ssp585`): `gs://cmip6`
+- **Code Repository (Zenodo Concept DOI):** [`10.5281/zenodo.25178940`](https://doi.org/10.5281/zenodo.25178940) (`whiplash_recharge_paradox_code_v2.1.0.zip`)
+- **Derived Statistical Ledgers & Source Data (Zenodo Concept DOI):** [`10.5281/zenodo.25178992`](https://doi.org/10.5281/zenodo.25178992) (`whiplash_recharge_paradox_derived_ledgers_and_sourcedata_v2.1.0.zip`, including `Source_Data.xlsx` with 34 zero-NaN tabs and `master_manuscript_numbers_v5_lock.json`)
+- **GitHub Mirror:** `https://github.com/HongyeCao/whiplash-recharge-paradox`
 
 ---
 
-## 3. Pipeline Reproduction Sequence (`conda` env: `Python 3.11`)
+## Active Pipeline Architecture (`src/`)
 
-Required Python packages: `numpy`, `pandas`, `scipy`, `pyarrow`, `xarray`, `netCDF4`, `zarr`, `fsspec`, `gcsfs`, `geopandas`, `shapely`, `cartopy`, `matplotlib`, `openpyxl`, `pillow`, `pymupdf`.
+| Stage | Script(s) | Scientific Scope |
+| :--- | :--- | :--- |
+| **1. Data Caching & Baseline** | `01a_*.py`, `02b_*.py`, `03_*.py`, `05_*.py`, `06_*.py`, `18_*.py`, `20_*.py` | Harmonizes 5,199 four-continent daily rivers (Caravan + CAMELS-AUS v2), 1,817 USGS daily boreholes, 241 ResOpsUS reservoirs, 64-specification multiverse audit, and operational USDM relief pairing. |
+| **2. Universal Timeline & Multi-Tier Econometrics** | `29_phase8a_unified_timeline_and_unfiltered_irf.py`, `30_phase8a_borehole_extreme_tail_and_global_wells.py`, `31_phase8a_subdaily_intensity_validation.py`, `32_phase8a_multidataset_precip_and_climate_modes.py` | Enforces the universal non-overlapping timeline (`[t-7,t-1]`, `[t,t+14]`, `[t+15,t+24]`, `[t+25,t+34]`, `[t+35,t+45]`, `[t+46,t+60]`) under Quiet-buffer and Unfiltered IRF protocols with 2,000-replication Rademacher wild cluster bootstrap, Hansen–Davies supremum-Wald tests, three-continent boreholes (`n = 2,475`), dual-tier 1-h WMO/ERA5 validation, and ENSO+PDO+IOD-controlled 1979–2024 trends. |
+| **3. Native ~300-km GRACE, Lmon-Free CMIP6 & Cap-Free Sobol** | `33_phase8b_grace_physical_footprint_3center_gwsa.py`, `34_phase8b_cmip6_true_daily_and_process_diagnosis.py`, `35_phase8b_sobol_uncertainty_and_dynamic_ssp_population.py`, `36_phase8b_audit_and_report.py`, `37_phase8c_lock_master_v4_ledger.py` | Evaluates 3-center GRACE/GRACE-FO (CSR, JPL, GSFC) TWSA and residual groundwater storage (`GWSA_res = TWSA - SMSA - SWEA - SWSA`) across 196 macro-basins (`>=100,000 km2`) and 1,454 non-overlapping `3°×3°` grid blocks; applies identical daily extraction directly to CMIP6 `day/mrro` (11 ESMs) and native ESGF `Eday/mrros` (3 ESMs); runs 16,384-evaluation Saltelli–Jansen Sobol decomposition and dynamic ISIMIP3b SSP2/SSP5 population exposure decomposition. |
+| **4. Methodological & Accounting Closures (v5 Lock)** | `49_phase10_methodological_and_accounting_closures.py` | Formal GRACE `GWSA_res` error propagation (`P^2 / (sigma^2_TWSA + sigma^2_SMSA)` IVW & `196 -> 194 -> 192` funnel), unclamped `mrro - mrros` vs `max(0, mrro - mrros)` audit, WMO 1-h distance decay (`<=10..<=35 km`), strict `>=68-day` zero-overlap declustering, strict `ire == 0%` USDM audit, ResOpsUS dam-vs-5° cluster sensitivity, and per-factor Sobol conditional swings (`Delta Y_i`). |
+| **5. Figures, Tables, Vector-PDF Gatekeeper & Verification** | `41_*.py`, `44_*.py`, `45_*.py`, `46_*.py`, `47_*.py`, `48_*.py`, `50_*.py`, `51_*.py`, `52_*.py`, `53_*.py` | Generates all 6 Main Figures, 9 Extended Data Figures, 16 Supplementary Figures (with 31/31 vector-PDF `pdftoppm` 10-pixel pure-white border verification), `Source_Data.xlsx`, publication-clean LaTeX tables, clean public bundles, standalone Overleaf archive, and full verification. |
 
-- **Phase 1 (`src/01_*.py` – `src/02b_*.py`)**: Peak-anchored non-overlapping 15-day wet-spell extraction, unclamped subsurface recovery metrics, and within-(station x season) fixed-effects regressions.
-- **Phase 2 (`src/03_*.py` – `src/06_*.py`)**: Continuous natural cubic spline $P^*$ crossover thresholds (1,000x 5-deg spatial block-bootstrap), hydrogeological moderators, GRACE closure, historical trends, and 64-specification multiverse audit.
-- **Phase 3 (`src/07_*.py` – `src/09_*.py`)**: CMIP6 daily Zarr quality-control audit, meteorological smearing and land-surface phase-flip bias diagnosis, and constrained projections.
-- **Phase 4–5 (`src/10_*.py` – `src/17_*.py`)**: Initial master statistical ledger and manuscript draft pipeline.
-- **Phase 6A (`src/18_*.py` – `src/21_*.py`)**: Six-continent daily CPC Level-05 projection (1979–2024), CAMELS-AUS v2 expansion (5,199 global rivers), wall-to-wall 4,235-basin GRACE closure, operational false-drought-termination & USDM mirage discovery, and $+1.5/+2.0/+3.0\,^\circ\mathrm{C}$ GWL Time-of-Emergence & all-deluge water debt.
-- **Phase 6B–6C (`src/22_*.py` – `src/27_*.py`)**: Six-figure spacious Morandi cartographic suite, spatially heterogeneous BasinATLAS specific yield $S_{y,b}$ + triple global constraints, warming-marginal surge decomposition, irrigation-deconfounded USDM two-way FE validation, exact logarithmic attribution identity, and native 8–9 pt landscape LaTeX tables.
-- **Phase 7 (`src/28_phase7_final_polish_and_zenodo_release.py`)**: Final typesetting polish, DOI injection (`--data-doi`, `--code-doi`), Zenodo archival bundle generation, and 5-pass forensic verification.
+---
+
+## License
+
+Released under the MIT License (`LICENSE`).
